@@ -20,6 +20,27 @@ body {
   font-family: var(--font-zcool), sans-serif;
 }
 
+/* mesh-style sunset: lavender haze up top, pink mid, orange glow with a golden
+   hotspot low right, sinking into deep crimson. Sun sits lower on mobile so it
+   stays beneath the content. */
+.sunset {
+  --sun-y: 96%;
+  --glow-y: 84%;
+  background:
+    radial-gradient(ellipse 90% 55% at 72% var(--sun-y), rgba(255, 198, 94, 0.9), transparent 62%),
+    radial-gradient(ellipse 110% 60% at 25% var(--glow-y), rgba(242, 106, 58, 0.75), transparent 68%),
+    radial-gradient(ellipse 120% 55% at 55% 38%, rgba(233, 129, 150, 0.55), transparent 72%),
+    radial-gradient(ellipse 100% 45% at 30% 12%, rgba(147, 138, 184, 0.85), transparent 75%),
+    linear-gradient(180deg, #8d86b8 0%, #c98b9f 28%, #e08a76 52%, #e2593a 74%, #8e2733 92%, #571c26 100%);
+}
+
+@media (min-width: 768px) {
+  .sunset {
+    --sun-y: 80%;
+    --glow-y: 68%;
+  }
+}
+
 /* lock scroll on desktop; mobile stays scrollable */
 @media (min-width: 768px) {
   html,

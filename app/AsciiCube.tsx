@@ -105,7 +105,7 @@ export default function AsciiCube() {
   }, []);
 
   return (
-    <div className="flex items-center justify-center translate-y-0 md:h-full md:-translate-y-10">
+    <div className="flex items-center justify-center translate-y-0 scale-150 md:scale-100 md:h-full md:-translate-y-10">
       <pre
         aria-hidden
         className="select-none font-mono leading-none text-white"

@@ -1,4 +1,5 @@
 import AsciiCube from "./AsciiCube";
+import PapercutButton from "./PapercutButton";
 import Socials from "./Socials";
 
 const sections = [
@@ -16,7 +17,13 @@ const sections = [
         "math",
         "biology",
       ],
-      ["jjk", "linkin park", "calvin harris", "hades I and II", "and dancing."],
+      [
+        "jjk",
+        <PapercutButton key="lp" />,
+        "calvin harris",
+        "hades I and II",
+        "and dancing.",
+      ],
     ],
   },
   {
