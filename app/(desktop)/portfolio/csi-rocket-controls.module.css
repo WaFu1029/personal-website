@@ -1,0 +1,1438 @@
+/* ── CSI Rockets launch control replica ────────────────────────────────────
+   Palette and metrics lifted from the real app's own theme
+   (ControlCenterUI_2026/src/index.css and tailwind.config.js), rendered as
+   DOM so it stays sharp at any tile size.
+
+   Everything is sized in em off a container-query root. The root em is
+   0.8cqw, so 1em = 16px when the tile is 2000px wide — i.e. each screen is
+   laid out as if the browser were zoomed out to 80% in a 1600x1000 window,
+   which is the view that fits the whole console. Each screen then scales
+   with its tile instead of being a fixed-pixel screenshot. */
+
+/* The real app's own face, declared exactly as it declares it
+   (src/index.css): one variable file covering 300-900, with the
+   "truetype-variations" hint first. Going through next/font/local instead
+   produced glyph advances about 3% wider than the real app's — its pipeline
+   rewrites the file — so the font is served from public/ and declared here.
+   BDO Grotesk is SIL OFL 1.1; the licence sits beside the file. */
+@font-face {
+  font-family: "csiBdoGrotesk";
+  src:
+    url("/projects/csi-rocket-controls/BDOGrotesk-VF.ttf")
+      format("truetype-variations"),
+    url("/projects/csi-rocket-controls/BDOGrotesk-VF.ttf") format("truetype");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1em;
+  width: 100%;
+}
+
+.root {
+  container-type: inline-size;
+  aspect-ratio: 2000 / 1250;
+
+  /* The app's own 1rem. Tailwind's spacing scale is rem-based, i.e. relative
+     to the root font size, not to the element's own. So every box metric
+     below is calc(n * var(--u)) rather than `em` — on an element that also
+     sets font-size, `em` would silently scale the box by that font-size
+     (which made the header pills 35px tall instead of 40px). */
+  --u: 0.8cqw;
+
+  /* :root in the real app */
+  --bg-1: #fdfdfd; /* page */
+  --bg-2: #fafafa; /* card */
+  --el-bg: #f0f0f0; /* tile */
+  --el-bg-hover: #e8e8e8;
+  --border: #dbdbdb;
+  --border-hover: #cccccc;
+  --solid: #8a8a8a;
+  --text: #141414;
+  --text-dim: #555555;
+  --section: #f3f3f3; /* outer panel */
+  --active: #22ba75;
+  --selected: #000000;
+  --selected-text: #ffffff;
+  --tank-fill: #000000;
+  --tank-text: #ffffff;
+  --lox-tank-text: #ffffff;
+  --pid-bg: #ffffff;
+  --blue-bg: #e7f5ff;
+  --blue-text: #1971c2;
+  --green-bg: #d3f9d8;
+  --green-text: #2b8a3e;
+  --green-solid: #37b24d;
+  --red-solid: #f03e3e;
+  --yellow-solid: #fab005;
+
+  /* series colours that follow the theme (telemetryStore.ts) */
+  --copv: #8338ec;
+  --oxtank: #00d4ff;
+  /* P&ID graph colours (PidGraphs.tsx) */
+  --pid-copv1: #8338ec;
+  --pid-copv2: #db2777;
+  --pid-oxtank1: #00d4ff;
+  --pid-oxtank2: #ea580c;
+  --pid-pilot: #16a34a;
+  --pid-lox: #0d9488;
+}
+
+/* html.dark in the real app */
+.dark {
+  --bg-1: #111111;
+  --bg-2: #1e1e1e;
+  --el-bg: #262626;
+  --el-bg-hover: #2e2e2e;
+  --border: #343434;
+  --border-hover: #424242;
+  --solid: #8c8c8c;
+  --text: #ededed;
+  --text-dim: #a3a3a3;
+  --section: #181818;
+  --active: #22b070;
+  --selected: #ffffff;
+  --selected-text: #000000;
+  --tank-fill: #ffffff;
+  --tank-text: #000000;
+  --lox-tank-text: #000000;
+  --pid-bg: #141414;
+  --blue-bg: #1b2a3a;
+  --blue-text: #74c0fc;
+  --green-bg: #1b3023;
+  --green-text: #8ce99a;
+  --green-solid: #2f9e44;
+  --red-solid: #e03131;
+  --yellow-solid: #f59f00;
+
+  --copv: #a970ff;
+  --oxtank: #dcf25a;
+  --pid-copv1: #a970ff;
+  --pid-copv2: #f472b6;
+  --pid-oxtank1: #dcf25a;
+  --pid-oxtank2: #fb923c;
+  --pid-pilot: #4ade80;
+  --pid-lox: #2dd4bf;
+}
+
+.inner {
+  font-family: csiBdoGrotesk, ui-sans-serif, system-ui, sans-serif;
+  /* The site sets `antialiased` on <html>; the real app leaves smoothing on
+     auto. On macOS that is not cosmetic — antialiased glyphs render thinner
+     and about 3% wider, so the type reads lighter and the tracking looks
+     loose next to the real console. Put it back to the app's own setting. */
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  /* 0.8cqw => 16px at a 2000px layout width, the app at 80% zoom */
+  font-size: 0.8cqw;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-1);
+  color: var(--text);
+  line-height: 1.5;
+  text-transform: none;
+  letter-spacing: -0.02em; /* the real app's html rule */
+  /* the site adds word-spacing: 15% on body so its tight lowercase voice
+     doesn't run together; the app has none, and 15% of 32px is a visible
+     4.8px in the title. Reset it to the app's value. */
+  word-spacing: normal;
+  overflow: hidden;
+}
+
+/* ── top nav ─────────────────────────────────────────────────────────── */
+
+.nav {
+  flex-shrink: 0;
+  height: 4.5em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 1em;
+}
+
+.navLeft,
+.navRight {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.375em; /* gap-3 = 12px, against this element's own 32px */
+  font-size: 2em;
+  /* letter-spacing inherits as a computed px, so each element that sets its
+     own font-size restates the tracking the real app gives it. 32px here. */
+  letter-spacing: -0.02em;
+  line-height: 1.15625; /* 37px / 32px */
+  white-space: nowrap;
+}
+
+/* The CSI mark is a one-colour stencil painted with the text colour, exactly
+   as the real nav does it (public/csi-logo-mono.png, crown cut out). */
+/* A 40px tile, the same height and rounding as the header pills: black in
+   light mode, white in dark, with the stencil in the opposite colour. */
+.logoTile {
+  width: 1.25em;
+  height: 1.25em;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.1875em;
+  background: var(--selected);
+  color: var(--selected-text);
+}
+.logo {
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  -webkit-mask-image: url("/projects/csi-rocket-controls/csi-logo-mono.png");
+  mask-image: url("/projects/csi-rocket-controls/csi-logo-mono.png");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: calc(0.5 * var(--u));
+  height: calc(2.5 * var(--u));
+  padding: 0 calc(1 * var(--u));
+  border-radius: calc(0.375 * var(--u));
+  font-size: 0.875em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+/* the connection pill carries ml-4 on top of the row's gap-2 */
+.pillLead {
+  margin-left: calc(1 * var(--u));
+}
+.pillGreen {
+  background: var(--green-bg);
+  color: var(--green-text);
+}
+.pillBlue {
+  background: var(--blue-bg);
+  color: var(--blue-text);
+  font-weight: 600;
+}
+.pillGray {
+  background: var(--el-bg);
+  color: var(--text-dim);
+}
+
+.navDot {
+  width: calc(0.625 * var(--u));
+  height: calc(0.625 * var(--u));
+  border-radius: 9999px;
+  background: var(--green-solid);
+  flex-shrink: 0;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  height: 2.5em;
+  padding: 0 1.5em;
+  border-radius: 0.5em;
+  background: var(--el-bg);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.tabOn {
+  background: var(--selected);
+  color: var(--selected-text);
+}
+.tabKey {
+  font-size: 0.75em;
+  font-weight: 500;
+  opacity: 0.6;
+}
+
+/* the gear, and the utilities menu it opens */
+.utils {
+  position: relative;
+  flex-shrink: 0;
+}
+.gear {
+  width: 2.5em;
+  height: 2.5em;
+  display: grid;
+  place-items: center;
+  border-radius: 0.5em;
+  background: var(--el-bg);
+  color: var(--text);
+}
+.gearOpen {
+  background: var(--el-bg-hover);
+}
+.gear svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+
+.menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin-top: 0.5em;
+  width: 16em; /* w-64 */
+  padding: 0.75em;
+  border-radius: 0.5em;
+  background: var(--section);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  z-index: 5;
+}
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: calc(0.5 * var(--u));
+  padding: calc(0.5 * var(--u)) calc(0.75 * var(--u));
+  border-radius: calc(0.5 * var(--u));
+  font-size: 0.875em;
+  font-weight: 500;
+  background: var(--bg-2);
+  color: var(--text);
+  white-space: nowrap;
+}
+.menuSwitchRow {
+  justify-content: space-between;
+}
+.menuSelected {
+  background: var(--selected);
+  color: var(--selected-text);
+}
+.menuRed {
+  background: var(--red-solid);
+  color: #ffffff;
+}
+.menuGreen {
+  background: var(--green-solid);
+  color: #ffffff;
+}
+.menuKey {
+  font-size: 0.75em;
+  font-weight: 400;
+  opacity: 0.7;
+}
+.menuKeyDim {
+  font-size: 0.75em;
+  font-weight: 400;
+  color: var(--text-dim);
+}
+/* w-9 h-5 rounded-md, knob 3.5 inset 3px, translate-x-4 when on */
+.switch {
+  position: relative;
+  width: 2.25em;
+  height: 1.25em;
+  flex-shrink: 0;
+  border-radius: 0.375em;
+  background: var(--border-hover);
+}
+.switchOn {
+  background: #2bd67b;
+}
+.switchKnob {
+  position: absolute;
+  top: 0.1875em;
+  left: 0.1875em;
+  width: 0.875em;
+  height: 0.875em;
+  border-radius: 0.25em;
+  background: #ffffff;
+}
+.switchOn .switchKnob {
+  transform: translateX(1em);
+}
+
+/* ── body + shared panels ────────────────────────────────────────────── */
+
+.body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  padding: 0 1em 1em;
+}
+
+.section {
+  background: var(--section);
+  border-radius: 0.125em;
+  padding: 1em;
+}
+
+.sectionTitle {
+  font-size: 1.125em;
+  line-height: 1.333;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.667em;
+}
+
+/* ui-card: bg-2 with a transparent 2px border and a 12px radius */
+.card {
+  background: var(--bg-2);
+  border: 0.125em solid transparent;
+  border-radius: 0.75em;
+}
+
+/* segmented control, e.g. Graphs/Tables and Cards/Graphs/Focus */
+.segmented {
+  display: flex;
+  gap: 0.25em;
+  padding: 0.25em;
+  border-radius: 0.5em;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+.dark .segmented {
+  background: var(--el-bg);
+}
+.segItem {
+  padding: calc(0.25 * var(--u)) calc(0.75 * var(--u));
+  border-radius: calc(0.375 * var(--u));
+  font-size: 0.875em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.segItemOn {
+  background: var(--selected);
+  color: var(--selected-text);
+}
+
+/* ── control screen: relays + firing control ─────────────────────────── */
+
+.topRow {
+  flex-shrink: 0;
+  height: 16.875em; /* 270px of the app's 1250px window */
+  display: flex;
+  gap: 0.5em;
+}
+/* 787 : 1173 of the window's 1968px content width */
+.relaySection {
+  flex: 787 1 0;
+  min-width: 0;
+}
+.firingSection {
+  flex: 1173 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.relayGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5em;
+  height: 12.625em; /* 202px */
+}
+
+.tile {
+  background: var(--bg-2);
+  border: 0.125em solid transparent;
+  border-radius: 0.625em;
+  padding: 0.375em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-width: 0;
+}
+
+.dot {
+  width: 0.75em;
+  height: 0.75em;
+  border-radius: 9999px;
+  background: var(--red-solid);
+  flex-shrink: 0;
+  margin-bottom: 0.25em;
+}
+
+.tileName {
+  font-size: 0.8125em;
+  font-weight: 600;
+  line-height: 1.231;
+}
+.tileState {
+  font-size: 0.8125em;
+  font-weight: 500;
+  line-height: 1.538;
+}
+
+.firingBody {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 0.5em;
+}
+/* 279 : 279 : 566 of the panel's 1141px content width */
+.armCard,
+.recalCard {
+  flex: 279 0 0;
+  min-width: 0;
+  background: var(--bg-2);
+  border-radius: 0.625em;
+  display: flex;
+  flex-direction: column;
+}
+.armCard {
+  padding: 0.375em;
+}
+.recalCard {
+  padding: 0.25em;
+  gap: 0.25em;
+}
+
+.armHead {
+  display: flex;
+  align-items: center;
+  gap: 0.375em;
+  padding: 0.25em 0.5em 0;
+}
+.armDot {
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 9999px;
+  background: var(--red-solid);
+  flex-shrink: 0;
+}
+.armLabel {
+  font-size: 0.75em;
+  font-weight: 700;
+  letter-spacing: 0.1em; /* 1.2px at 12px */
+  color: var(--text-dim);
+}
+
+.toggleRow {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(0.5 * var(--u));
+  padding: 0 calc(0.5 * var(--u));
+  font-size: 0.875em;
+  font-weight: 500;
+  min-width: 0;
+}
+.toggleRow > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recalTop {
+  flex: 0 0 3.125em; /* 50px */
+  display: grid;
+  place-items: center;
+  background: var(--bg-2);
+  border-radius: 0.625em;
+}
+.recalGroup {
+  flex: 1;
+  background: var(--section);
+  border-radius: 0.625em;
+  padding: 0.375em;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.375em;
+}
+.recalBtn {
+  display: grid;
+  place-items: center;
+  background: var(--bg-2);
+  border-radius: calc(0.625 * var(--u));
+  font-size: 0.8125em;
+  font-weight: 500;
+  line-height: 1.231;
+  text-align: center;
+  padding: 0 0.375em;
+}
+
+.ignitionGrid {
+  flex: 566 1 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 0.5em;
+}
+
+.stateRow {
+  flex-shrink: 0;
+  margin-top: 0.5em;
+  height: 2.75em; /* 44px */
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.5em;
+}
+.stateBtn {
+  display: grid;
+  place-items: center;
+  background: var(--bg-2);
+  border: calc(0.125 * var(--u)) solid transparent;
+  border-radius: calc(0.625 * var(--u));
+  font-size: 0.875em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.stateOn {
+  background: var(--selected);
+  border-color: var(--selected);
+  color: var(--selected-text);
+}
+.stateOff {
+  color: var(--border-hover);
+}
+
+/* ── live telemetry ──────────────────────────────────────────────────── */
+
+.telemetry {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1em;
+}
+
+.telemetryHead {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding-bottom: 0.75em;
+}
+.pulseGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+}
+.pulseLabel {
+  font-size: 0.9375em;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.pulseBtn {
+  height: 2.75em;
+  padding: 0 1.25em;
+  display: grid;
+  place-items: center;
+  background: var(--bg-2);
+  border-radius: 0.5em;
+  font-weight: 600;
+}
+
+.chartGrid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 0.5em;
+}
+
+.chartCard {
+  background: var(--bg-2);
+  border-radius: 0.75em;
+  padding: 0.75em;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.chartHead {
+  flex-shrink: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5em;
+}
+.chartTitle {
+  font-size: 1em;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chartMeta {
+  display: flex;
+  align-items: center;
+  gap: calc(0.5 * var(--u));
+  flex-shrink: 0;
+  color: var(--text-dim);
+  font-size: 0.75em;
+}
+.expand {
+  width: 0.9em;
+  height: 0.9em;
+}
+
+.chartBody {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  min-width: 0;
+}
+
+/* series keys | y ticks | plot */
+.plotArea {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  padding-top: 0.5em;
+}
+.seriesKeys {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 0.5em;
+  font-size: 0.625em;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+/* recharts draws the in-plot legend with iconType="line": a short rule with
+   a dot at its centre, in the series colour. */
+.seriesKey {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.seriesIcon {
+  width: 1.4em;
+  height: 0.8em;
+  flex-shrink: 0;
+}
+.plotCol {
+  flex: 1;
+  min-width: 0;
+  /* the plot's viewBox is square, so without this the SVG's intrinsic
+     aspect ratio inflates the row instead of filling it */
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.plotRow {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.yAxis {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-right: 0.3em;
+  font-size: 0.625em;
+  line-height: 1;
+  color: var(--text);
+}
+.plot {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: block;
+}
+.xAxis {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.625em;
+  line-height: 1.5;
+  overflow: hidden;
+}
+.axisCaption {
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 0.625em;
+  line-height: 1.6;
+}
+
+.readout {
+  flex-shrink: 0;
+  /* paddingLeft 14, marginLeft 10, minWidth 96, gap-3, border-l */
+  padding-left: 0.875em;
+  margin-left: 0.625em;
+  min-width: 6em;
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75em;
+}
+.readoutRow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.readoutHead {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+}
+/* the 16x8 line icon the real readout draws before each label */
+.keyDash {
+  width: 1em;
+  height: 0.5em;
+  flex-shrink: 0;
+}
+.readoutLabel {
+  font-size: 0.75em;
+  color: var(--text-dim);
+  line-height: 1.333;
+}
+.readoutValue {
+  font-size: 2.25em;
+  line-height: 1.1;
+  /* 36px with the inherited -0.32px, i.e. much looser than -0.02em here */
+  letter-spacing: -0.00889em;
+}
+.readoutUnit {
+  font-size: 0.75em;
+  color: var(--text-dim);
+  line-height: 1.333;
+}
+
+.legend {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  padding-top: 0.5em;
+  margin-top: 0.5em;
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+}
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: calc(0.25 * var(--u));
+  font-size: 0.875em;
+  white-space: nowrap;
+}
+.swatch {
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+.legendKey {
+  font-size: 0.857em;
+  color: var(--text-dim);
+}
+
+/* ── P&ID screen ─────────────────────────────────────────────────────── */
+
+.pidBody {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: 0.5em;
+  padding: 1em;
+}
+.pidBodyTables {
+  grid-template-columns: 18.75em 1fr; /* 300px, 1fr */
+}
+.pidBodyGraphs {
+  grid-template-columns: 1fr 1fr;
+}
+
+.pidPanel {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1em;
+  background: var(--section);
+  border-radius: 0.125em;
+}
+.pidPanelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75em;
+  margin-bottom: 0.75em;
+  flex-shrink: 0;
+}
+.pidCanvas {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--pid-bg);
+  border-radius: 0.75em;
+  position: relative;
+}
+.pidCanvas svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pidZoom {
+  position: absolute;
+  right: 0.75em;
+  bottom: 0.75em;
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  font-size: 0.8125em;
+  color: var(--text-dim);
+}
+
+/* Tables column */
+.pidTables {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+.pidTable {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1em;
+  background: var(--section);
+  border-radius: 0.125em;
+  min-height: 0;
+}
+.pidTableTitle {
+  font-size: 1.125em;
+  line-height: 1.333;
+  font-weight: 500;
+  margin: 0 0 0.25em;
+}
+.pidRows {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.pidRow {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5em 0.5em;
+  margin: 0 -0.5em;
+  border-top: 1px solid var(--border);
+}
+.pidRow:first-child {
+  border-top: 0;
+}
+.pidRowLabel {
+  font-size: 0.875em;
+  color: var(--text-dim);
+}
+.pidRowValue {
+  font-size: 0.875em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.pidRowUnit {
+  margin-left: 0.25em;
+  font-size: 0.75em;
+  color: var(--text-dim);
+}
+.pidValvePill {
+  width: calc(4 * var(--u));
+  padding: calc(0.125 * var(--u)) 0;
+  text-align: center;
+  font-size: 0.75em;
+  font-weight: 600;
+  border-radius: calc(0.375 * var(--u));
+  background: var(--red-solid);
+  color: #ffffff;
+}
+
+/* Graphs column */
+.pidGraphs {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: 0.5em;
+  padding: 1em;
+  background: var(--section);
+  border-radius: 0.125em;
+}
+.pidGraph {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.75em;
+  background: var(--bg-2);
+  border: 0.125em solid transparent;
+  border-radius: 0.75em;
+}
+.pidGraphHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75em;
+  margin-bottom: 0.25em;
+  flex-shrink: 0;
+}
+.pidGraphTitle {
+  font-size: 0.9375em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.pidGraphKeys {
+  display: flex;
+  align-items: baseline;
+  gap: 1em;
+  white-space: nowrap;
+}
+.pidGraphKey {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.375em;
+}
+.pidKeyDash {
+  align-self: center;
+  width: 0.75em;
+  height: 0.125em;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+.pidKeyLabel {
+  font-size: 0.75em;
+  color: var(--text-dim);
+}
+.pidKeyValue {
+  font-size: 1.125em;
+  font-variant-numeric: tabular-nums;
+}
+.pidGraphEmpty {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  font-size: 0.75em;
+  color: var(--text-dim);
+}
+
+/* ── Sensors screen ──────────────────────────────────────────────────── */
+
+.sensorsBody {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5em;
+  padding: 1em;
+}
+.sensorPanel {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+  padding: 1em;
+  background: var(--section);
+  border-radius: 0.125em;
+}
+.sensorHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75em;
+  flex-shrink: 0;
+}
+.sensorTools {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.sensorBtn {
+  padding: calc(0.375 * var(--u)) calc(0.75 * var(--u));
+  border-radius: calc(0.5 * var(--u));
+  background: var(--el-bg);
+  font-size: 0.75em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.sensorBtnOff {
+  color: var(--text-dim);
+  opacity: 0.5;
+}
+.sensorSeg {
+  display: inline-flex;
+  gap: 0.125em;
+  padding: 0.125em;
+  border-radius: 0.5em;
+  background: var(--el-bg);
+}
+.sensorSegItem {
+  padding: calc(0.25 * var(--u)) calc(0.75 * var(--u));
+  border-radius: calc(0.375 * var(--u));
+  font-size: 0.75em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.chipGrid {
+  display: grid;
+  gap: 0.5em;
+  flex-shrink: 0;
+}
+.chipGridPt {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.chipGridTc {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.5em 0.625em;
+  border: 0.125em solid transparent;
+  border-radius: 0.625em;
+  background: var(--bg-2);
+  color: var(--text);
+  min-width: 0;
+}
+.chipOn {
+  background: var(--selected);
+  border-color: var(--selected);
+  color: var(--selected-text);
+}
+.chipEmpty {
+  opacity: 0.5;
+}
+.chipDot {
+  width: 0.625em;
+  height: 0.625em;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+.chipDotEmpty {
+  background: transparent;
+  border: 0.09375em solid var(--text-dim);
+}
+.chipName {
+  font-size: 0.8125em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.chipValue {
+  margin-left: auto;
+  font-size: 0.8125em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+.sensorGraphGrid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: calc((100% - 1em) / 3);
+  gap: 0.5em;
+}
+.sensorGraph {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.75em;
+  background: var(--bg-2);
+  border: 0.125em solid transparent;
+  border-radius: 0.625em;
+}
+.sensorGraphHead {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: 0.25em;
+  flex-shrink: 0;
+}
+.sensorGraphName {
+  font-size: 0.8125em;
+  font-weight: 500;
+}
+.sensorGraphValue {
+  margin-left: auto;
+  font-size: 0.8125em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.sensorGraphUnit {
+  color: var(--text-dim);
+  margin-left: 0.25em;
+}
+.sensorGraphIcons {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  color: var(--text-dim);
+}
+.sensorGraphIcons svg {
+  width: 0.75em;
+  height: 0.75em;
+}
+
+/* Total-view card for the thermocouples */
+.totalGraph {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.75em;
+  background: var(--bg-2);
+  border: 0.125em solid transparent;
+  border-radius: 0.625em;
+}
+.totalLegend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25em 1em;
+  margin-bottom: 0.25em;
+  flex-shrink: 0;
+}
+.totalLegendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(0.375 * var(--u));
+  font-size: 0.8125em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ── Data display: Focus ─────────────────────────────────────────────── */
+
+.focusBody {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 16.25em 1fr; /* 260px, 1fr */
+  gap: 0.5em;
+  padding: 1em;
+}
+.focusRail {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.75em;
+  background: var(--section);
+  border-radius: 0.125em;
+}
+.focusRailTitle {
+  font-size: 1.125em;
+  line-height: 1.333;
+  font-weight: 500;
+  margin: 0 0 0.75em;
+  padding: 0 0.25em;
+}
+.focusSearch {
+  position: relative;
+  margin-bottom: 0.5em;
+  flex-shrink: 0;
+}
+.focusSearchInput {
+  width: 100%;
+  padding: calc(0.5 * var(--u)) calc(3 * var(--u)) calc(0.5 * var(--u)) calc(0.75 * var(--u));
+  border-radius: calc(0.5 * var(--u));
+  background: var(--bg-2);
+  color: var(--text-dim);
+  font-size: 0.875em;
+}
+.focusSearchKey {
+  position: absolute;
+  right: 0.75em;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75em;
+  color: var(--text-dim);
+}
+.focusList {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  padding-right: 0.25em;
+  overflow: hidden;
+}
+.focusItem {
+  flex-shrink: 0;
+  padding: 0.625em 0.75em;
+  background: var(--bg-2);
+  border: 0.125em solid transparent;
+  border-radius: 0.75em;
+}
+.focusItemOn {
+  background: var(--selected);
+  border-color: var(--selected);
+  color: var(--selected-text);
+}
+.focusItemHead {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.focusItemName {
+  font-size: 1em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.focusItemValue {
+  margin-top: 0.25em;
+  font-size: 1.125em;
+  font-variant-numeric: tabular-nums;
+}
+.focusItemUnit {
+  margin-left: 0.25em;
+  font-size: 0.75em;
+  color: var(--text-dim);
+}
+.focusItemOn .focusItemUnit {
+  color: inherit;
+  opacity: 0.7;
+}
+.focusItemOff {
+  color: var(--text-dim);
+}
+
+.focusMain {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1em;
+  background: var(--section);
+  border-radius: 0.125em;
+}
+.focusMainHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75em;
+  margin-bottom: 0.75em;
+  flex-shrink: 0;
+}
+.focusStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5em;
+  flex-shrink: 0;
+}
+.focusStat {
+  padding: 0.75em 1em;
+  background: var(--bg-2);
+  border: 0.125em solid transparent;
+  border-radius: 0.75em;
+}
+.focusStatLabel {
+  font-size: 0.75em;
+  color: var(--text-dim);
+}
+.focusStatValue {
+  font-size: 1.25em;
+  font-variant-numeric: tabular-nums;
+}
+.focusStatUnit {
+  margin-left: 0.25em;
+  font-size: 0.75em;
+  color: var(--text-dim);
+}
+
+.focusPlotCard {
+  flex: 1;
+  min-height: 0;
+  margin-top: 0.5em;
+  display: flex;
+  flex-direction: column;
+  padding: 1em;
+  background: var(--bg-2);
+  border: 0.125em solid transparent;
+  border-radius: 0.75em;
+}
+.focusPlotHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  margin-bottom: 0.75em;
+  flex-shrink: 0;
+}
+.focusPlotTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  min-width: 0;
+}
+.focusPlotDot {
+  width: 0.75em;
+  height: 0.75em;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+.focusPlotName {
+  font-size: 1em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.focusPlotTools {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  flex-shrink: 0;
+}
+.rangeBtn {
+  display: flex;
+  align-items: center;
+  gap: calc(0.5 * var(--u));
+  padding: calc(0.5 * var(--u)) calc(0.75 * var(--u)) calc(0.5 * var(--u)) calc(1 * var(--u));
+  border-radius: calc(0.5 * var(--u));
+  background: var(--el-bg);
+  font-size: 0.875em;
+  font-weight: 600;
+}
+.rangeBtn svg {
+  width: 0.75em;
+  height: 0.75em;
+}
+.pauseBtn {
+  padding: calc(0.5 * var(--u)) calc(1 * var(--u));
+  border-radius: calc(0.5 * var(--u));
+  background: var(--green-solid);
+  color: #ffffff;
+  font-size: 0.875em;
+  font-weight: 600;
+}
+.focusFoot {
+  flex-shrink: 0;
+  display: flex;
+  gap: 1em;
+  margin-top: 0.5em;
+  font-size: 0.75em;
+  color: var(--text-dim);
+}

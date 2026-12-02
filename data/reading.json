@@ -1,0 +1,1067 @@
+{
+  "generatedAt": "2026-12-01T16:53:46.031Z",
+  "items": [
+    {
+      "slug": "how-to-do-great-work",
+      "title": "How to Do Great Work",
+      "itemType": "journalArticle",
+      "authors": [
+        "Paul Graham"
+      ],
+      "url": null,
+      "shelf": null,
+      "date": null,
+      "publication": null,
+      "tags": [],
+      "annotationCount": 54,
+      "annotations": [
+        {
+          "kind": "highlight",
+          "text": "If you collected lists of techniques for doing great work in a lot of different fields, what would the intersection look like? I decided to find out by making it.",
+          "comment": "this is the general list for doing great things. the list that applies to everything.",
+          "color": "#ffd400",
+          "page": "1",
+          "sortIndex": "00000|000064|00146"
+        },
+        {
+          "kind": "highlight",
+          "text": "hape of the intersection. And one thing this exercise shows is that it does have a definite shape; it's not just a point labelled \"work hard.\"",
+          "comment": "not a singular principle",
+          "color": "#ffd400",
+          "page": "1",
+          "sortIndex": "00000|000238|00206"
+        },
+        {
+          "kind": "highlight",
+          "text": "Ambitious people are if anything already too conservative about it",
+          "comment": "why is this? perhaps ambitious people tend to overanalyze and undersell the upside of things?",
+          "color": "#ffd400",
+          "page": "1",
+          "sortIndex": "00000|000638|00398"
+        },
+        {
+          "kind": "highlight",
+          "text": "So while some people know what they want to do at 14, most have to figure it o",
+          "comment": "rip don't i know it",
+          "color": "#ffd400",
+          "page": "1",
+          "sortIndex": "00000|000946|00482"
+        },
+        {
+          "kind": "highlight",
+          "text": "some of the biggest discoveries come from noticing connections between different fields",
+          "comment": "intersectionality",
+          "color": "#ffd400",
+          "page": "1",
+          "sortIndex": "00000|001215|00566"
+        },
+        {
+          "kind": "highlight",
+          "text": "ut always preserve excitingness.",
+          "comment": "stimulating things, not boring things.",
+          "color": "#ffd400",
+          "page": "1",
+          "sortIndex": "00000|001787|00734"
+        },
+        {
+          "kind": "highlight",
+          "text": "There's a kind of excited curiosity that's both the engine and the rudder of great work. It will not only drive you, but if you let it have its way, will also show you what to work on.",
+          "comment": "banger fucking line",
+          "color": "#ff6666",
+          "page": "2",
+          "sortIndex": "00001|000000|00030"
+        },
+        {
+          "kind": "highlight",
+          "text": "Many discoveries have come from asking questions about things that everyone else took for granted.",
+          "comment": "for example, heavier objects (not) falling faster than lighter ones",
+          "color": "#ffd400",
+          "page": "2",
+          "sortIndex": "00001|000622|00222"
+        },
+        {
+          "kind": "highlight",
+          "text": "affected",
+          "comment": "did not know you could use this word in this way",
+          "color": "#ffd400",
+          "page": "2",
+          "sortIndex": "00001|000827|00282"
+        },
+        {
+          "kind": "highlight",
+          "text": "and you have enough expertise to say precisely what they're all overlooking",
+          "comment": "you need to be able to articulate, most importantly. but you can only find gaps once you understand the edge of the fractal.",
+          "color": "#ffd400",
+          "page": "2",
+          "sortIndex": "00001|001034|00342"
+        },
+        {
+          "kind": "highlight",
+          "text": "Four steps: choose a field, learn enough to get to the frontier, notice gaps, explore promising ones.",
+          "comment": null,
+          "color": "#5fb236",
+          "page": "2",
+          "sortIndex": "00001|001131|00390"
+        },
+        {
+          "kind": "highlight",
+          "text": "but the empirical evidence is on the scale of the evidence for mortality.",
+          "comment": "confusing sentence, but he's saying that there is as much evidence for work hard = great things as there is for death—i.e. there is a very very strong relationship",
+          "color": "#ffd400",
+          "page": "2",
+          "sortIndex": "00001|001394|00462"
+        },
+        {
+          "kind": "highlight",
+          "text": "The main reason it's hard is that you can't tell what most kinds of work are like except by doing them.",
+          "comment": "painfully long experimentation",
+          "color": "#ffd400",
+          "page": "2",
+          "sortIndex": "00001|001913|00690"
+        },
+        {
+          "kind": "highlight",
+          "text": "They expect you to commit to a field long before you could know what it's really like.",
+          "comment": "applying to college rewards people who narrow down or develop <i>spikes</i>",
+          "color": "#ffd400",
+          "page": "3",
+          "sortIndex": "00002|000325|00126"
+        },
+        {
+          "kind": "highlight",
+          "text": "And as a result an ambitious person on an optimal trajectory will often read to the system as an instance of breakage.",
+          "comment": "optimal with respect to that particular individual",
+          "color": "#ffd400",
+          "page": "3",
+          "sortIndex": "00002|000395|00150"
+        },
+        {
+          "kind": "highlight",
+          "text": "when it comes to figuring out what to work on, you're on your own.",
+          "comment": null,
+          "color": "#ffd400",
+          "page": "3",
+          "sortIndex": "00002|000704|00246"
+        },
+        {
+          "kind": "highlight",
+          "text": "Try lots of things, meet lots of people, read lots of books, ask lots of questions. [5]",
+          "comment": "there is one underlying factor here: exposure to ideas.",
+          "color": "#ffd400",
+          "page": "3",
+          "sortIndex": "00002|001341|00402"
+        },
+        {
+          "kind": "highlight",
+          "text": "But a field should become increasingly interesting as you learn more about it. If it doesn't, it's probably not for you.",
+          "comment": null,
+          "color": "#ffd400",
+          "page": "3",
+          "sortIndex": "00002|001671|00510"
+        },
+        {
+          "kind": "highlight",
+          "text": "Strange tastes are often strong ones",
+          "comment": "strong ones are not necessarily strange, but the reverse is often true",
+          "color": "#ffd400",
+          "page": "3",
+          "sortIndex": "00002|001855|00570"
+        },
+        {
+          "kind": "highlight",
+          "text": "But fields aren't people; you don't owe them any loyalty. If in the course of working on one thing you discover another that's more exciting, don't be afraid to switch.",
+          "comment": "sunk cost fallacy",
+          "color": "#ffd400",
+          "page": "3",
+          "sortIndex": "00002|002112|00654"
+        },
+        {
+          "kind": "highlight",
+          "text": "eminent frauds",
+          "comment": "posers",
+          "color": "#ffd400",
+          "page": "4",
+          "sortIndex": "00003|000441|00150"
+        },
+        {
+          "kind": "highlight",
+          "text": "If you're interested, you're not astray.",
+          "comment": "i'm not entirely sure if this is true. i mean you could talk about actors or artists who are highly interested in their line of work, but are not successful. i mean it's just a fact that some fields are intense and brutal, with high \"death rates,\" no?",
+          "color": "#ffd400",
+          "page": "4",
+          "sortIndex": "00003|000532|00174"
+        },
+        {
+          "kind": "highlight",
+          "text": "Instead of making a plan and then executing it, you just try to preserve certain invariants.",
+          "comment": "invoking michael's ideas—reducing life to as little variables as possible, that also represent your values.",
+          "color": "#ffd400",
+          "page": "4",
+          "sortIndex": "00003|000929|00342"
+        },
+        {
+          "kind": "highlight",
+          "text": "that goal, but you can't discover natural selection that way.",
+          "comment": "you can't uncover new things by planning to look for them—because if you have a plan to them, they are not new",
+          "color": "#ffd400",
+          "page": "4",
+          "sortIndex": "00003|001158|00402"
+        },
+        {
+          "kind": "highlight",
+          "text": "To the extent you can, try to arrange your life so you have big blocks of time to work in. You'll shy away from hard tasks if you know you might be interrupted.",
+          "comment": null,
+          "color": "#5fb236",
+          "page": "5",
+          "sortIndex": "00004|000034|00030"
+        },
+        {
+          "kind": "highlight",
+          "text": "And since this threshold is fake in the sense that it's higher than the energy required to keep going, it's ok to tell yourself a lie of corresponding magnitude to get over it.",
+          "comment": "use a lie to overcome a lie",
+          "color": "#ffd400",
+          "page": "5",
+          "sortIndex": "00004|000395|00138"
+        },
+        {
+          "kind": "highlight",
+          "text": "\"I'll just read over what I've got so far.\"",
+          "comment": "simplify/misrepresent the task to yourself",
+          "color": "#ffd400",
+          "page": "5",
+          "sortIndex": "00004|000700|00222"
+        },
+        {
+          "kind": "highlight",
+          "text": "How hard could it be?",
+          "comment": "jensen huang lmao",
+          "color": "#ffd400",
+          "page": "5",
+          "sortIndex": "00004|000959|00294"
+        },
+        {
+          "kind": "highlight",
+          "text": "n many projects a lot of the best work happens in what was meant to be the final stage.",
+          "comment": "there's the 80–20% effect.",
+          "color": "#ffd400",
+          "page": "5",
+          "sortIndex": "00004|001279|00414"
+        },
+        {
+          "kind": "highlight",
+          "text": "When you're young it's ok if the answer is sometimes no, but this gets increasingly dangerous as you get older.",
+          "comment": "because you have time. i guess i'm 18. so i'm not too young, but i'm not too old, either. what an awkward position.",
+          "color": "#ffd400",
+          "page": "5",
+          "sortIndex": "00004|002160|00726"
+        },
+        {
+          "kind": "highlight",
+          "text": "You have to find the work sufficiently engaging as it's happening.",
+          "comment": "if you find something engaging, that thing is then rewarding you. therefore, the time that you spend on that thing is not in the red.",
+          "color": "#ffd400",
+          "page": "6",
+          "sortIndex": "00005|000144|00114"
+        },
+        {
+          "kind": "highlight",
+          "text": "People who do great things don't get a lot done every day. They get something done, rather than nothing.",
+          "comment": null,
+          "color": "#5fb236",
+          "page": "6",
+          "sortIndex": "00005|000668|00270"
+        },
+        {
+          "kind": "highlight",
+          "text": "It isn't; it's still a wonderful exponential curve. But we can't grasp that intuitively, so we underrate exponential growth in its early stages.",
+          "comment": "what was it again? that humans are famously or notoriously bad at understanding exponentiation?",
+          "color": "#ffd400",
+          "page": "6",
+          "sortIndex": "00005|001091|00390"
+        },
+        {
+          "kind": "highlight",
+          "text": "s",
+          "comment": null,
+          "color": "#ffd400",
+          "page": "6",
+          "sortIndex": "00005|001229|00438"
+        },
+        {
+          "kind": "highlight",
+          "text": "If people consciously realized they could invest in exponential growth, many more would do it.",
+          "comment": "i think we shy away from exponential thinking not only because it's harder to comprehend/less intuitive than linear growth, but also because we like to play things small. perhaps the ambitious shy away from exponential growth as a concept because they think it's \"asking for too much\"",
+          "color": "#ffd400",
+          "page": "6",
+          "sortIndex": "00005|001605|00522"
+        },
+        {
+          "kind": "highlight",
+          "text": "The daydreaming has to be interleaved with deliberate work that feeds it questions.",
+          "comment": null,
+          "color": "#ffd400",
+          "page": "6",
+          "sortIndex": "00005|002018|00702"
+        },
+        {
+          "kind": "highlight",
+          "text": "So avoid the kind of distraction that pushes your work out of the top spot, or you'll waste this valuable type of thinking on the distraction instead. (Exception: Don't avoid love.)",
+          "comment": "because then you won't be able to aimlessly think/wander to the most important thing.",
+          "color": "#ffd400",
+          "page": "7",
+          "sortIndex": "00006|000066|00042"
+        },
+        {
+          "kind": "highlight",
+          "text": "Or it could be because ambition to be the best is a qualitatively different thing from ambition to be good. Or maybe being good is simply too vague a standard. Probably all three are true. [11]",
+          "comment": "the \"won't even be good\" implies that the reader seeks not to be the best but just to be good",
+          "color": "#ffd400",
+          "page": "7",
+          "sortIndex": "00006|000706|00270"
+        },
+        {
+          "kind": "highlight",
+          "text": "It simplifies things",
+          "comment": "it's more simple to just full send than to weigh the time you're putting into something against how good you're getting at it",
+          "color": "#ffd400",
+          "page": "7",
+          "sortIndex": "00006|001009|00354"
+        },
+        {
+          "kind": "highlight",
+          "text": "Style is doing things in a distinctive way without trying to. Trying to is affectation.",
+          "comment": null,
+          "color": "#5fb236",
+          "page": "7",
+          "sortIndex": "00006|001410|00546"
+        },
+        {
+          "kind": "highlight",
+          "text": "The temptation to be someone else is greatest for the young. They often feel like nobodies. But you never need to worry about that problem, because it's self-solving if you work on sufficiently ambitious projects.",
+          "comment": "I really like how sympathetic Paul Graham is. He truly does feel immensely understanding as a person. i feel like he'd make an amazing grandpa, if he is not already (he probably is lol)",
+          "color": "#ffd400",
+          "page": "7",
+          "sortIndex": "00006|001715|00654"
+        },
+        {
+          "kind": "highlight",
+          "text": "And how can you have a sharp eye for the truth if you're intellectually dishonest?",
+          "comment": "what does it mean to be intellectually dishonest? my understanding is that it means you're lying to yourself—at least, that's how graham defines it.",
+          "color": "#ffd400",
+          "page": "8",
+          "sortIndex": "00007|000476|00162"
+        },
+        {
+          "kind": "highlight",
+          "text": "is to maintain a slight positive pressure in the opposite direction. Be aggressively willing to admit that you're mistaken.",
+          "comment": "emphasis on \"slight.\" could come across as self-effacing",
+          "color": "#ffd400",
+          "page": "8",
+          "sortIndex": "00007|000598|00222"
+        },
+        {
+          "kind": "highlight",
+          "text": "Once you've admitted you were mistaken about something, you're free. Till then you have to carry it.",
+          "comment": null,
+          "color": "#5fb236",
+          "page": "8",
+          "sortIndex": "00007|000684|00234"
+        },
+        {
+          "kind": "highlight",
+          "text": "But any energy that goes into how you seem comes out of being good",
+          "comment": "finite energy",
+          "color": "#ffd400",
+          "page": "8",
+          "sortIndex": "00007|001090|00366"
+        },
+        {
+          "kind": "highlight",
+          "text": "he Old Testament says it's better to keep quiet lest you look like a fool. But that's advice for seeming smart. If you actually want to discover new things, it's better to take the risk of telling people your ideas.",
+          "comment": "is graham religious? just a random question. he strikes me as the type to not be, but then again i hardly know the guy.",
+          "color": "#ffd400",
+          "page": "8",
+          "sortIndex": "00007|001807|00558"
+        },
+        {
+          "kind": "highlight",
+          "text": "You don't have enough margin for error to accommodate the distortions introduced by being affected, intellectually dishonest, orthodox, fashionable, or cool.",
+          "comment": null,
+          "color": "#5fb236",
+          "page": "8",
+          "sortIndex": "00007|002172|00654"
+        },
+        {
+          "kind": "highlight",
+          "text": "If I'd already made the change, would I want to revert to what I have now?",
+          "comment": null,
+          "color": "#ffd400",
+          "page": "9",
+          "sortIndex": "00008|000383|00126"
+        },
+        {
+          "kind": "highlight",
+          "text": "Mathematical elegance",
+          "comment": "mathematical elegance as in minimizing things. using elegant solutions = using solutions that fell great problems in one big swoop.",
+          "color": "#ffd400",
+          "page": "9",
+          "sortIndex": "00008|000752|00270"
+        },
+        {
+          "kind": "highlight",
+          "text": "That's what I thought when I first heard the term \"elegant\" applied to a proof. But now I suspect it's conceptually prior — that the main ingredient in artistic elegance is mathematical elegance.",
+          "comment": null,
+          "color": "#ffd400",
+          "page": "9",
+          "sortIndex": "00008|000815|00282"
+        },
+        {
+          "kind": "highlight",
+          "text": "Laborious solutions will often have more prestige in the short term.",
+          "comment": "no one is going to remember a super duper long proof. the shortest proofs are often seen as the most elegant, and are remembered the best.",
+          "color": "#ffd400",
+          "page": "9",
+          "sortIndex": "00008|001055|00354"
+        },
+        {
+          "kind": "highlight",
+          "text": "t's a very good sign when it's hard to say whether you're creating something or discovering it.",
+          "comment": null,
+          "color": "#ffd400",
+          "page": "9",
+          "sortIndex": "00008|001340|00438"
+        },
+        {
+          "kind": "highlight",
+          "text": "(Strangely enough, one exception is the problem of choosing a problem to work on. This is usually seen as search, but in the best case it's more like creating something. In the best case you create the field in the process of exploring it.",
+          "comment": null,
+          "color": "#ffd400",
+          "page": "9",
+          "sortIndex": "00008|001685|00558"
+        },
+        {
+          "kind": "highlight",
+          "text": "so err on the side of eliminating restrictions, even if you don't know what the benefit will be.",
+          "comment": null,
+          "color": "#ffd400",
+          "page": "9",
+          "sortIndex": "00008|001936|00630"
+        }
+      ]
+    },
+    {
+      "slug": "what-shaped-anthropic-ceo-dario-amodeis-thinking-on-a-i",
+      "title": "What Shaped Anthropic CEO Dario Amodei’s Thinking on A.I.",
+      "itemType": "webpage",
+      "authors": [],
+      "url": "https://www.nytimes.com/2026/11/05/technology/dario-amodei-anthropic-ai.html",
+      "shelf": "November 26",
+      "date": null,
+      "publication": null,
+      "tags": [],
+      "annotationCount": 39,
+      "annotations": [
+        {
+          "kind": "highlight",
+          "text": "2007",
+          "comment": "damn this was before i was born. that's crazy that they were thinking about ai this early. then again, there was 2001 a Space Odyssey.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0000521"
+        },
+        {
+          "kind": "highlight",
+          "text": "was in a period of soaking up information",
+          "comment": "learning is not necessarily a waste of time compared to doing.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0001235"
+        },
+        {
+          "kind": "highlight",
+          "text": "where intellectuals debated how to make the most money for philanthropy.",
+          "comment": "what in the shadow societyl",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0001563"
+        },
+        {
+          "kind": "highlight",
+          "text": "a company that is set to conduct one of the world’s largest public listings this month",
+          "comment": "happened today!",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0001935"
+        },
+        {
+          "kind": "highlight",
+          "text": "mathematical reasoning",
+          "comment": "util?",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0002275"
+        },
+        {
+          "kind": "highlight",
+          "text": "dispassionate",
+          "comment": "not necessarily cruel, although it sometimes can be. that was my first instinct when i saw this term.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0002374"
+        },
+        {
+          "kind": "highlight",
+          "text": "Espoused by people like Eliezer Yudkowsky, a self-taught A.I. researcher, it argues that A.I. will become powerful enough to destroy society",
+          "comment": "what the hell is the connection between dispassionate thinking and ai destroying the world? is dispassionate thinking another way of saying \"realistic\" or \"un-naive?\"",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0002411"
+        },
+        {
+          "kind": "highlight",
+          "text": "nly he and like-minded technologists could be entrusted with building it",
+          "comment": "hmm, \"only i'm special enough to determine the fate of the world.\"\n\nalthough, in all fairness, amodei is a lot smarter than me.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0002799"
+        },
+        {
+          "kind": "highlight",
+          "text": "She is close with her brother,",
+          "comment": "kinda wish i was close with my sister. but then again, things aren't always perfect.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0003819"
+        },
+        {
+          "kind": "highlight",
+          "text": "aid Nathan Avery, who ran high school cross-country with Dr. Amodei",
+          "comment": "geez they straight up found people from his childhood. first the guy from before and now a teammate.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0004436"
+        },
+        {
+          "kind": "highlight",
+          "text": "Americanism",
+          "comment": "spur our country forward, no matter the costs.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0005254"
+        },
+        {
+          "kind": "highlight",
+          "text": "“I’m sympathetic to a number of the ideas,” he said, but against “dividing people up into tribes.”",
+          "comment": "does effective altruism entail the division of people into tribes? or does the philosophy itself simply just divide people into tribes when mentioned.\n\ni know that sbf was also huge on effective altruism, and leopold aschenbrenner. what is it with these math nerds and trying to mathematically segment morals.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0005567"
+        },
+        {
+          "kind": "highlight",
+          "text": "Riccardo Amodei, was a leather craftsman, and their mother, Elena Engel, managed public library renovations.",
+          "comment": "awfully humble.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0005786"
+        },
+        {
+          "kind": "highlight",
+          "text": "Dario, lighten up",
+          "comment": "had high standards. was really hard on himself. maybe this attitude towards high standards informs his desire to make things right, or perfectly right, with anthropic.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0006979"
+        },
+        {
+          "kind": "highlight",
+          "text": "alifornia Institute of Technology",
+          "comment": "po-shen loh!",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0007054"
+        },
+        {
+          "kind": "highlight",
+          "text": "there was some number of chickens that would outweigh a human in the utilitarian sense",
+          "comment": "but of course, we only really consider humans with util",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0007606"
+        },
+        {
+          "kind": "highlight",
+          "text": "aid they had often talked about how scientists who dedicated their lives to studying one disease would have a greater impact developing technology or methods for their entire field",
+          "comment": "really? does it not make more sense that you'd make more progress if you focused in on one particular area?",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0008667"
+        },
+        {
+          "kind": "highlight",
+          "text": "By then, Dr. Amodei was embracing the writings of Mr. Kurzweil and Mr. Yudkowsky, a leader of the rationalists. He was especially intrigued by Mr. Kurzweil’s idea that advanced technologies would let humans exist beyond natural limits, a belief known as transhumanism.",
+          "comment": "big thiel is big on this.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0009135"
+        },
+        {
+          "kind": "highlight",
+          "text": "does not currently ask or take my advice and I do not remember any time when he did",
+          "comment": "this fandom is pretty one-sided.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0010238"
+        },
+        {
+          "kind": "highlight",
+          "text": "Around then, Dr. Amodei also began corresponding with Elon Musk, who had founded the rocket company SpaceX",
+          "comment": "what a terribly small world.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0010611"
+        },
+        {
+          "kind": "highlight",
+          "text": "considering a career in finance, which would allow me to give away more money than I currently do",
+          "comment": "ain't this the classic problem. but is working in finance a local maximum? it might appear to be the best thing for maximizing disposable income for charity, but then again what ifyou do a starup?",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0011246"
+        },
+        {
+          "kind": "highlight",
+          "text": "adults are capable of deeper and more meaningful experiences” than infants. “I think an adult death is perhaps 2 or 3 times worse than an infant’s death,” he added.",
+          "comment": "fascinating. but don't infants have far more potential than adults? in either case, the analytical, dispassionate approach (get it) he's taking is somewhat disturbing.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0011766"
+        },
+        {
+          "kind": "highlight",
+          "text": "he experimented with anti-aging supplements, maintained a strict swimming regimen and became interested in caloric reduction, which was shown in some studies to prolong the lives of lab mice, his friends said.",
+          "comment": "very bryan johnson coded. why are tech bros so obsessed with living longer and forever? why do they fear death so much?",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0012198"
+        },
+        {
+          "kind": "highlight",
+          "text": "adding that Dr. Amodei was “ruthless with his time.”",
+          "comment": "ruthless in extending it and managing it both, it would seem.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0012520"
+        },
+        {
+          "kind": "highlight",
+          "text": "At the time, Mr. Karnofsky was dating Ms. Amodei. The couple moved into a group house in San Francisco, which eventually included Dr. Amodei; Jared Kaplan, a theoretical physicist; and Christopher Olah, a college dropout who had been tutored in math by Dr. Amodei.",
+          "comment": "sounds like having cool and interesting friends is really critical for development.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0013312"
+        },
+        {
+          "kind": "highlight",
+          "text": "Christopher Olah",
+          "comment": null,
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0013494"
+        },
+        {
+          "kind": "highlight",
+          "text": "math by Dr. Amodei.",
+          "comment": "yeah didn't this guy drop out of utoronto after writing on an ml blog.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0013553"
+        },
+        {
+          "kind": "highlight",
+          "text": "One company that jumped in was the Chinese internet giant Baidu,",
+          "comment": "it's so interesting that ai was being pursued by china at the time. i would imagine that the us was pursuing ai at this time as well, but damn china was looking into this stuff as early as 2014. crazy work.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0014212"
+        },
+        {
+          "kind": "highlight",
+          "text": "Dr. Amodei joined Baid",
+          "comment": "!!!",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0014388"
+        },
+        {
+          "kind": "highlight",
+          "text": "He led its safety team and another team that studied “scaling laws,” or the idea that A.I. models become more capable as they are trained with more data.",
+          "comment": "this has thus far been shown to be true, and i think that amodei himself subscribes rather heavily to this belief, which may be why anthropic's models are so capable. but of course this makes them expensive, in comparison to the much cheaper ones from china.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0015531"
+        },
+        {
+          "kind": "highlight",
+          "text": "Dr. Amodei wrote in OpenAI’s internal messaging app that he was concerned the United States was sliding toward authoritarianism.",
+          "comment": "it's interesting that Amodei has always been a somewhat left-leaning figure. i mean he protested the invasion of iraq. he's a left-leaning tech bro—haven't i seen that before.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0016186"
+        },
+        {
+          "kind": "highlight",
+          "text": "morally worthy of condemnation",
+          "comment": "amodei based???",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0016585"
+        },
+        {
+          "kind": "highlight",
+          "text": "Founders Fund, a venture capital firm started by Mr. Thiel, later invested in Anthropic",
+          "comment": "!!!",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0016718"
+        },
+        {
+          "kind": "highlight",
+          "text": "Dr. Amodei, top right, at OpenAI in 2017 and Ms. Amodei, bottom right, at OpenAI in 2019. \nCredit...\nChristie Hemm Klok for The New York Times, Carlos Chavarria for The New York Times",
+          "comment": "i also see sustskever, and is that askell too?",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0017233"
+        },
+        {
+          "kind": "highlight",
+          "text": "Joshua Achiam, an OpenAI researcher, told Sam Altman, the chief executive, that it would be unwise to name Dr. Amodei the company’s chief ethics officer, three people with knowledge of the discussions said. Mr. Achiam cited the Amodeis’ increasing power and said A.I. oversight should be shared by people with different perspectives.",
+          "comment": "very ironic, given that amodei himself believes that he and other capable scientists should be building this technology. but of course, whether it's just him, and him and others, amodei believe he has to be involve.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0018154"
+        },
+        {
+          "kind": "highlight",
+          "text": "Dr. Amodei raised his voice and said no one was better suited for the position than him,",
+          "comment": "self-righteousness? conviction? interesting.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0018593"
+        },
+        {
+          "kind": "highlight",
+          "text": "pushing A.I. closer to potential dangers and then testing it with safety techniques",
+          "comment": "of course, this often results in nasty things, like hacks.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0018974"
+        },
+        {
+          "kind": "highlight",
+          "text": "Greg Brockman,",
+          "comment": "what's wrong with brockman",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0019132"
+        },
+        {
+          "kind": "highlight",
+          "text": "s later, they started Anthropic.",
+          "comment": "woah.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0019612"
+        }
+      ]
+    },
+    {
+      "slug": "how-to-earn-a-bad-obituary",
+      "title": "How to Earn a Bad Obituary",
+      "itemType": "webpage",
+      "authors": [
+        "Dave Patterson"
+      ],
+      "url": "https://www.laude.org/updates/how-to-earn-a-bad-obituary",
+      "shelf": "November 26",
+      "date": null,
+      "publication": "Laude Institute",
+      "tags": [],
+      "annotationCount": 15,
+      "annotations": [
+        {
+          "kind": "highlight",
+          "text": "with people less than half my age.",
+          "comment": "There's also an element of seniority. Why would you stoop down to the level of these juniors?",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0000519"
+        },
+        {
+          "kind": "highlight",
+          "text": "You never know what will happen with the economy, so pick the path with the greatest employment safety.",
+          "comment": "But safety is inversely related with upside. Risk gives upside.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0000995"
+        },
+        {
+          "kind": "highlight",
+          "text": "Choose wealth. The winner in life is the one with the most trailing zeros in the bank account.",
+          "comment": "Pursuing wealth purely could come into conflict with making moral and just decisions.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0001353"
+        },
+        {
+          "kind": "highlight",
+          "text": "would want the people there to say about you. Similarly, David Brooks",
+          "comment": "Harvard prof who is bald and talks on Instagram a lot.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0002312"
+        },
+        {
+          "kind": "highlight",
+          "text": "As",
+          "comment": "Why is it important that Helen Keller said this? And how does this even make sense? Are the fearful not more likely to avoid danger?",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0002666"
+        },
+        {
+          "kind": "highlight",
+          "text": "Helen Keller put it: “Avoiding danger is no safer in the long run than outright exposure. The fearful are caught as often as the bold.”",
+          "comment": null,
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0002668"
+        },
+        {
+          "kind": "highlight",
+          "text": "I’m actually more concerned about dementia than longevity",
+          "comment": "Being stricken with dementia is effectively the same as dying, if not worse. You don't get an obituary if you get dementia.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0002985"
+        },
+        {
+          "kind": "highlight",
+          "text": "I’ve got 50 years of relevant experience; younger colleagues can learn from me while I learn from them.",
+          "comment": "It's not about seniority. Learning can occur at all times.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0003793"
+        },
+        {
+          "kind": "highlight",
+          "text": "Hence, to maximize happiness, I expected that after Berkeley I would join a nonprofit that helps the less fortunate",
+          "comment": "After undergrad? Damn this guy had a good idea right from the get-go.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0004164"
+        },
+        {
+          "kind": "highlight",
+          "text": "help them move the needle. Hence, after retiring from Berkeley in 2016, I joined Google instead.",
+          "comment": "This is an interesting question. Can you make the most impact if you join an existing organization or if you start your own.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0004434"
+        },
+        {
+          "kind": "highlight",
+          "text": "Andy Konwinski, a former student in one of my research labs and cofounder of Databricks and Perplexity,",
+          "comment": "Woah this guy's cracked.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0004530"
+        },
+        {
+          "kind": "highlight",
+          "text": "call it a public good startup: a small, scrappy, young staff working hard to achieve an ambitious, meaningful goal, with the urgency of a startup and public good as its aim.",
+          "comment": "I guess this is like Anthropic, but Anthropic is not exactly scrappy (they ipo'd today! 11/19).",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0005027"
+        },
+        {
+          "kind": "highlight",
+          "text": "Civic Discourse",
+          "comment": "What the hell could this be about? AI encouraging civil discourse?",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0005801"
+        },
+        {
+          "kind": "highlight",
+          "text": "The success of Moonshot // ONE has inspired Laude Institute to plan for more Moonshots, and I plan to lead the charge.",
+          "comment": "Is this just a piece lauding Laude?",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0006342"
+        },
+        {
+          "kind": "highlight",
+          "text": "am also trying to confound my obit writer with what to put in the first paragraph!",
+          "comment": "This is funny. This could be a goal in and of itself. To do so much with your life that you can't be condensed into one sentence, or even 5 or 6.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0007602"
+        }
+      ]
+    },
+    {
+      "slug": "the-future-worth-building-is-human",
+      "title": "The Future Worth Building Is Human",
+      "itemType": "webpage",
+      "authors": [
+        "Thinking Machines Lab"
+      ],
+      "url": "https://thinkingmachines.ai/blog/the-future-worth-building-is-human/",
+      "shelf": "November 26",
+      "date": null,
+      "publication": "Thinking Machines Lab",
+      "tags": [],
+      "annotationCount": 12,
+      "annotations": [
+        {
+          "kind": "highlight",
+          "text": "This includes the ability to train model weights.",
+          "comment": "Heard recently about vibe weighting lmao",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0001412"
+        },
+        {
+          "kind": "highlight",
+          "text": "but because of the nature of productive knowledge: tacit, local, fleeting, and held privately by those who acquired it through their work.Friedrich Hayek, The Use of Knowledge in Society (1945) Attempting to aggregate knowledge for the use of a centralized intelligence faces the same challenge.",
+          "comment": "Knowledge is a dynamic, fluctuating thing, and AI is too static and doesn't change fast enough to keep up.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0002986"
+        },
+        {
+          "kind": "highlight",
+          "text": "not AI that extracts a snapshot of it and replaces it with a standard offering.",
+          "comment": "Because AI learns broad patterns, it currently struggles to produce diversified output.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0004170"
+        },
+        {
+          "kind": "highlight",
+          "text": "production of knowledge and application of intelligence",
+          "comment": "There is a dichotomy between knowledge and intelligence. They are not necessarily the same thing. What models lack is not intelligence, but specialized knowledge; this lack of knowledge gives the illusion of a lack of intelligence.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0004784"
+        },
+        {
+          "kind": "highlight",
+          "text": "they learn what someone is reaching for and bring it before being asked, earning over time the right to act on their behalf.",
+          "comment": "AI struggles with judgment in work.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0005941"
+        },
+        {
+          "kind": "highlight",
+          "text": "Built this way, interactivity scales with intelligence; the same training that makes the model smarter makes it a better collaborator. The right interface doesn’t just allow human participation, it invites and rewards it.",
+          "comment": "If the problem is about knowledge and not necessarily intelligence, then having a model that can ingest more forms of knowledge could also mean having a more intelligent model",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0006751"
+        },
+        {
+          "kind": "highlight",
+          "text": "Power that needs nothing from people loses the incentive to care for their needs and values, caring instead for its own preservation.",
+          "comment": "Data centers > human beings.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0008779"
+        },
+        {
+          "kind": "highlight",
+          "text": "Free speech and free markets let new ideas, goods, and services emerge and compete, rather than averaging out the preferences that exist at a point in time.",
+          "comment": "AI is fundamentally the average of a bunch of different things, never its own unique thing.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0009618"
+        },
+        {
+          "kind": "highlight",
+          "text": "For organizations and individuals to align AI to their own values, these values must be encoded in the model weights.",
+          "comment": "Hence the high customization of Thinking Machines' models.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0009773"
+        },
+        {
+          "kind": "highlight",
+          "text": "Allowing core model behavior to change significantly with prompts sacrifices safety, making a malleable centralized model vulnerable to repeated attacks",
+          "comment": "Anthropic famously does not like it when people try and do this.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0010042"
+        },
+        {
+          "kind": "highlight",
+          "text": "Humanity has flourished through individual weirdness and creative tension. We envision alignment as a feature not of a single model but of an ecosystem of AIs raised in different places, disagreeing, competing, and learning from each other. We believe in keeping the weirdness alive.",
+          "comment": "Probably the most important paragraph in this entire essay.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0010865"
+        },
+        {
+          "kind": "highlight",
+          "text": "but to give every person the ability to make their own answer part of the development of frontier AI.",
+          "comment": "I think the problem here though is that humans, being so different, have already caused so much trouble for each other. What happens when we have hypercapable humans that can potentially wreak cyberattacks and develop devastating pathogens. We then have a bunch of not necessarily benevolent super beings that also don't necessarily align with all of humanity.",
+          "color": "#ffd400",
+          "page": null,
+          "sortIndex": "0012108"
+        }
+      ]
+    },
+    {
+      "slug": "how-to-ask-for-an-introduction",
+      "title": "How To Ask For An Introduction",
+      "itemType": "journalArticle",
+      "authors": [
+        "Elad Gil"
+      ],
+      "url": null,
+      "shelf": "November 26",
+      "date": null,
+      "publication": null,
+      "tags": [],
+      "annotationCount": 3,
+      "annotations": [
+        {
+          "kind": "highlight",
+          "text": "If Sarah forwards the email as is, Marc Andreessen is likely to either ask her for more details or ignore the request. After all, he is really busy, no context has been given, and there is no explanation as to why Marc would ever want to meet with Julie",
+          "comment": "make things easy for the person you're asking something from. give them information, or a blurb, or something.",
+          "color": "#ffd400",
+          "page": "1",
+          "sortIndex": "00000|000615|00422"
+        },
+        {
+          "kind": "highlight",
+          "text": "and has a real, specific reason to think he might be interested.",
+          "comment": "make things easy for the other person. make them consider in their head why they should meet you.",
+          "color": "#ffd400",
+          "page": "2",
+          "sortIndex": "00001|001013|00484"
+        },
+        {
+          "kind": "highlight",
+          "text": "By spending a little bit of time up front you can make life dramatically easier for the person doing you a favor / offering an introduction. It also increases the likelihood dramatically that an introduction will actually occur and yield a follow-on conversation.",
+          "comment": "tl;dr be thoughtful do your homework.",
+          "color": "#ffd400",
+          "page": "2",
+          "sortIndex": "00001|001604|00693"
+        }
+      ]
+    }
+  ]
+}

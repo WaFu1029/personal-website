@@ -14,6 +14,10 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-jakarta), Arial, Helvetica, sans-serif;
+  /* the tight negative tracking also eats the word space, so words run
+     together. Add it back; % resolves against font-size and inherits as a
+     percentage, so it scales with every heading and body size. */
+  word-spacing: 15%;
 }
 
 .font-display {
@@ -48,4 +52,1479 @@ body {
     height: 100vh;
     overflow: hidden;
   }
+
+  /* reading pages run past the fold, so they opt back out of the lock */
+  html:has(.allow-scroll),
+  html:has(.allow-scroll) body {
+    height: auto;
+    overflow: visible;
+  }
+}
+
+/* ── Liondine Alerts replica ───────────────────────────────────────────────
+   A facsimile of the real app (palette and metrics lifted from
+   ~/liondinev2/web/src), rendered as DOM so it stays sharp at any size.
+   Everything is sized in em off a container-query root, so the whole thing
+   scales with its tile instead of being a fixed-pixel screenshot. */
+.liondine {
+  container-type: inline-size;
+  position: relative;
+  /* The real window, proportions and all: a 1470x922.5 CSS-px page with the
+     app's 639.5px column centred in it. The wide empty margins are the point —
+     this is the app as you actually see it, not a crop of it. */
+  aspect-ratio: 1.5935;
+  background: var(--ld-surface);
+  overflow: hidden;
+  --ld-panel: #f5f5f5;
+  --ld-surface: #ffffff;
+  --ld-foreground: #171717;
+  --ld-muted: #737373;
+  --ld-line: #e5e5e5;
+  --ld-soft: #f5f5f5;
+  --ld-brand: #1f7fe0;
+  --ld-vegan: #12a85a;
+  --ld-vegetarian: #1f7fe0;
+  --ld-halal: #e0302e;
+  --ld-gf: #6a3fc8;
+}
+
+.liondine-inner {
+  /* 1.0884cqw => 16px once the page is at its real 1470px width */
+  font-size: 1.0884cqw;
+  /* Same magnitude as the root font-size but in a font-independent unit, so
+     calc(var(--u) * n) never re-resolves against a child's own font-size. */
+  --u: 1.0884cqw;
+  width: 43.503%;
+  margin-inline: auto;
+  padding-top: 4.5cqw;
+  padding-bottom: 4em;
+  color: var(--ld-foreground);
+  line-height: 1.5;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.liondine-card {
+  background: var(--ld-panel);
+  border-radius: 1.5em;
+  padding: 1.5em;
+}
+.liondine-card + .liondine-panel { margin-top: 0.75em; }
+
+.liondine-top { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+.liondine-title {
+  font-family: var(--font-jakarta), sans-serif;
+  font-weight: 700;
+  font-size: 2.25em;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  word-spacing: 0.2em;
+  color: var(--ld-brand);
+}
+.liondine-sub { margin-top: 0.5em; line-height: 1.375; color: var(--ld-muted); }
+
+.liondine-icons { display: flex; flex-shrink: 0; align-items: center; gap: 0.5em; }
+.liondine-icon {
+  display: grid;
+  place-items: center;
+  height: calc(var(--u) * 2.25);
+  width: calc(var(--u) * 2.25);
+  border-radius: 9999px;
+  background: var(--ld-surface);
+  color: var(--ld-foreground);
+  font-size: 0.875em;
+}
+.liondine-icon svg { height: var(--u); width: var(--u); }
+
+.liondine-panel { background: var(--ld-panel); border-radius: 1.5em; padding: 1em; }
+
+.liondine-search {
+  border-radius: calc(var(--u) * 0.75);
+  background: var(--ld-surface);
+  padding: calc(var(--u) * 0.75) calc(var(--u) * 2.75) calc(var(--u) * 0.75) var(--u);
+  font-size: 0.875em;
+  color: #a3a3a3;
+}
+
+.liondine-row { margin-top: 0.75em; display: flex; align-items: center; gap: 0.5em; }
+.liondine-hall {
+  flex: 1 1 0%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 0.75);
+  border-radius: 9999px;
+  background: var(--ld-surface);
+  padding: calc(var(--u) * 0.375) calc(var(--u) * 1.125);
+  font-size: 0.875em;
+  font-weight: 500;
+}
+.liondine-hall svg { height: calc(var(--u) * 0.875); width: calc(var(--u) * 0.875); flex-shrink: 0; }
+
+.liondine-when {
+  display: flex;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--ld-surface);
+  padding: calc(var(--u) * 0.125);
+  font-size: 0.875em;
+}
+.liondine-when span {
+  white-space: nowrap;
+  border-radius: 9999px;
+  padding: calc(var(--u) * 0.25) calc(var(--u) * 0.75);
+  font-weight: 500;
+  color: var(--ld-muted);
+}
+
+.liondine-diets { margin-top: calc(var(--u) * 0.5); display: flex; align-items: center; gap: calc(var(--u) * 0.375); }
+.liondine-diet {
+  flex: 1 1 auto;
+  text-align: center;
+  white-space: nowrap;
+  border-radius: 9999px;
+  padding: calc(var(--u) * 0.375) calc(var(--u) * 0.5);
+  font-size: 0.875em;
+  font-weight: 500;
+  background: color-mix(in srgb, var(--d) 14%, transparent);
+  color: var(--d);
+}
+.liondine-diet[data-on="true"] { background: var(--d); color: #fff; }
+
+.liondine-section { margin-top: 1.25em; }
+.liondine-section h3 {
+  display: inline-block;
+  margin-left: calc(var(--u) * 0.25);
+  font-size: 0.75em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  color: var(--ld-muted);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 4px;
+}
+
+.liondine-grid {
+  margin-top: 0.5em;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5em;
+}
+.liondine-dish {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75em;
+  border-radius: 1em;
+  background: var(--ld-surface);
+  padding: 1em;
+}
+.liondine-dish b { display: block; font-size: 0.875em; font-weight: 600; }
+.liondine-dish small { margin-top: calc(var(--u) * 0.125); display: block; font-size: 0.75em; color: var(--ld-muted); }
+.liondine-plus {
+  display: grid;
+  place-items: center;
+  height: calc(var(--u) * 1.5);
+  width: calc(var(--u) * 1.5);
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--ld-soft);
+  color: var(--ld-muted);
+  font-size: 0.875em;
+}
+
+/* Dish cards: diet tags, and the picked card's ring + servings list. */
+.liondine-dish-body { min-width: 0; }
+.liondine-dish[data-picked="true"] {
+  box-shadow: inset 0 0 0 0.125em var(--ld-foreground);
+}
+.liondine-tags { margin-top: 0.25em; display: flex; flex-wrap: wrap; gap: 0.25em; }
+.liondine-tag {
+  border-radius: 9999px;
+  padding: calc(var(--u) * 0.125) calc(var(--u) * 0.5);
+  font-size: calc(var(--u) * 0.625);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--d) 14%, transparent);
+  color: var(--d);
+}
+.liondine-servings {
+  margin-top: calc(var(--u) * 0.75);
+  display: block;
+  border-top: 1px solid var(--ld-line);
+  padding-top: calc(var(--u) * 0.625);
+  font-size: 0.75em;
+}
+.liondine-servings > span { display: flex; gap: calc(var(--u) * 0.5); margin-bottom: calc(var(--u) * 0.25); }
+.liondine-servings i { width: 6.67em; flex-shrink: 0; white-space: nowrap; font-style: normal; font-weight: 500; }
+.liondine-servings em { font-style: normal; color: var(--ld-muted); }
+.liondine-more { color: var(--ld-muted); }
+.liondine-plus[data-picked="true"] { background: var(--ld-foreground); }
+.liondine-dot {
+  height: calc(var(--u) * 0.625);
+  width: calc(var(--u) * 0.625);
+  border-radius: 9999px;
+  background: #fafafa;
+}
+
+/* Picked-dishes tray, attached to the bottom edge like the real bottom sheet. */
+.liondine-tray {
+  --u: 1.0884cqw;
+  text-transform: none;
+  letter-spacing: normal;
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  margin-inline: auto;
+  width: 43.503%;
+  border-radius: 1.5em 1.5em 0 0;
+  background: var(--ld-panel);
+  overflow: hidden;
+  font-size: 1.0884cqw;
+}
+.liondine-tray-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75em;
+  padding: 0.75em 0.75em 0.75em 1.25em;
+}
+.liondine-tray-label {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.5);
+  min-width: 0;
+  font-size: 0.875em;
+  color: var(--ld-foreground);
+}
+.liondine-tray-names { color: var(--ld-muted); }
+.liondine-tray-caret svg { height: calc(var(--u) * 0.875); width: calc(var(--u) * 0.875); transform: rotate(180deg); }
+.liondine-tray-caret[data-open="true"] svg { transform: none; }
+.liondine-cta {
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: #ff4d00;
+  padding: calc(var(--u) * 0.625) calc(var(--u) * 1.5);
+  font-size: 0.875em;
+  font-weight: 500;
+  color: #fff;
+}
+
+/* ── Wordmuse replica ──────────────────────────────────────────────────────
+   A facsimile of the school page (palette and metrics lifted from
+   ~/College-Essay-AI/Wordmuse: dark tokens out of its own app/globals.css, and
+   boxes straight from modules/marketing/AddSchoolDemo.tsx, which specifies this
+   screen in explicit pixels). Sized in em off a container-query root, so the
+   whole thing scales with its tile instead of being a fixed-pixel screenshot. */
+.wordmuse {
+  container-type: inline-size;
+  position: relative;
+  /* The app's real window is wider than it is tall (1475x838), but the three
+     projects' tiles read as a set only at one height, so the frame matches
+     csi's 1.6 and simply shows more of the page. The 272px sidebar and the
+     48px page padding are unchanged. */
+  aspect-ratio: 1.6;
+  background: var(--wm-bg);
+  overflow: hidden;
+  --wm-bg: #1a1a19;
+  --wm-sidebar: #181817;
+  --wm-fg: #f5f5f5;
+  --wm-muted: #d6d6d6;
+  --wm-muted-30: #1f1f1f;
+  --wm-muted-40: #1f1f1f;
+  --wm-muted-full: #262626;
+  --wm-rail: #363636;
+  --wm-active: #2a2a2a;
+  --wm-line: #4a4a4a;
+  --wm-primary: #375bb4;
+  --wm-on-primary: #faf7f4;
+  --wm-blue: #2b7fff;
+  --wm-green: #06a16a;
+  --wm-grey-dot: #a3a3a3;
+  --wm-chip-open-bg: #162456;
+  --wm-chip-open-fg: #51a2ff;
+  --wm-chip-done-bg: #002d21;
+  --wm-chip-done-fg: #00d492;
+  --wm-chip-none-bg: #262626;
+  --wm-chip-none-fg: #a1a1a1;
+  --wm-dot-open: #51a2ff;
+  --wm-dot-done: #00bc7d;
+  --wm-dot-none: #737373;
+}
+
+.wordmuse-inner {
+  /* 1.0847cqw => 16px once the frame is at its real 1475px width */
+  font-size: 1.0847cqw;
+  /* Out of flow: the essay list runs past the fold in the real app, and in
+     flow it would stretch the frame instead of being clipped by it. */
+  position: absolute;
+  inset: 0;
+  display: flex;
+  color: var(--wm-fg);
+  font-family: var(--font-rubik), system-ui, sans-serif;
+  line-height: 1.5;
+  /* The app tracks everything in at -0.03em (its own body rule); the site's
+     lowercase voice tracks tighter still and adds word-spacing, and both of
+     those inherit in here, so reset them to the app's values. */
+  letter-spacing: -0.03em;
+  word-spacing: normal;
+  text-transform: none;
+}
+
+/* ── sidebar ─────────────────────────────────────────────────────────── */
+.wm-side {
+  width: 18.441%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--wm-sidebar);
+  border-right: 0.5px solid var(--wm-line);
+}
+
+.wm-side-head {
+  flex-shrink: 0;
+  height: 4em;
+  padding: 0 0.75em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+/* LogoStamp, structured as the component is: an outer box at the inherited
+   16px — whose line-height is what gives the stamp its height — around a 24px
+   serif span at 500/-0.05em/0.85. Collapsing the two makes the box ~3px short.
+   px-3 pt-2 pb-1, rounded-sm (2px here: radius-sm is calc(--radius - 4px)),
+   and --primary-foreground rather than pure white. */
+.wm-logo {
+  display: inline-block;
+  width: fit-content;
+  border-radius: 0.125em;
+  background: var(--wm-primary);
+  padding: 0.5em 0.75em 0.25em;
+  line-height: 1.5;
+  color: var(--wm-on-primary);
+}
+.wm-logo-text {
+  font-family: var(--font-eb-garamond), Garamond, serif;
+  font-size: 1.5em;
+  font-weight: 500;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+}
+.wm-logo-text i { font-style: italic; margin-right: -0.115em; }
+.wm-side-icons { display: flex; align-items: center; gap: 0.5em; color: var(--wm-muted); }
+.wm-side-icons svg { height: 0.9375em; width: 0.9375em; }
+
+.wm-search-block { flex-shrink: 0; padding: 0 0.75em 0.5em; }
+.wm-search {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.5em;
+  border-radius: 0.375em;
+  background: var(--wm-muted-30);
+  padding: 0.375em 0.625em;
+  color: var(--wm-muted);
+}
+.wm-search svg { height: 0.9375em; width: 0.9375em; flex-shrink: 0; }
+.wm-search-label { font-size: 0.875em; }
+.wm-kbd { margin-left: auto; font-size: 0.75em; color: color-mix(in srgb, var(--wm-muted) 45%, transparent); }
+.wm-hint {
+  margin: 0.545em 0 0;
+  padding: 0 0.125em;
+  font-size: 0.6875em;
+  line-height: 1.375;
+  color: color-mix(in srgb, var(--wm-muted) 60%, transparent);
+}
+.wm-hint span { color: color-mix(in srgb, var(--wm-fg) 70%, transparent); }
+
+.wm-nav { flex: 1; min-height: 0; padding: 0.75em 0.75em 1em; }
+.wm-sec-head {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  padding: 0.615em 0.923em;
+  font-size: 0.8125em;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--wm-muted);
+}
+.wm-sec-head svg {
+  margin-left: auto;
+  height: 0.846em;
+  width: 0.846em;
+  flex-shrink: 0;
+  transform: rotate(90deg);
+}
+.wm-sec-schools { margin-top: 0.923em; }
+
+.wm-rows { display: flex; flex-direction: column; gap: 0.125em; padding: 0.125em 0 0.5em; }
+.wm-row {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 0.533em;
+  border-radius: 0.4em;
+  padding: 0.533em 0.8em;
+  font-size: 0.9375em;
+  color: var(--wm-muted);
+}
+.wm-row[data-on] { background: var(--wm-active); color: var(--wm-fg); }
+.wm-row-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wm-school-dot {
+  height: 0.375em;
+  width: 0.375em;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--wm-grey-dot);
+}
+
+/* Phase markers sit on a 2px connector rail; the active phase breaks it. */
+.wm-phases { position: relative; display: flex; flex-direction: column; gap: 0.125em; }
+.wm-phase {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.75em;
+  border-radius: 0.5em;
+  padding: 0.5em 2.5em 0.5em 0.5em;
+}
+.wm-rail {
+  position: absolute;
+  left: 1.3125em;
+  width: 2px;
+  background: var(--wm-rail);
+}
+.wm-rail-top { top: 0; height: 50%; }
+.wm-rail-bottom { top: 50%; bottom: -2px; }
+.wm-marker {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: 2.333em;
+  width: 2.333em;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5em;
+  border: 2px solid transparent;
+  font-size: 0.75em;
+  font-weight: 500;
+  color: #fff;
+}
+.wm-marker[data-state="done"] { background: var(--wm-green); }
+.wm-marker[data-state="open"] { background: var(--wm-blue); }
+.wm-marker svg { height: 1.167em; width: 1.167em; }
+.wm-phase-text { min-width: 0; flex: 1; }
+.wm-phase-label {
+  display: block;
+  font-size: 0.6875em;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--wm-muted);
+}
+.wm-phase-name {
+  display: block;
+  font-size: 0.9375em;
+  line-height: 1.375;
+  color: color-mix(in srgb, var(--wm-fg) 90%, transparent);
+}
+.wm-kbd-phase {
+  position: absolute;
+  right: 1.091em;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: 0;
+  font-size: 0.6875em;
+}
+
+.wm-group {
+  padding: 1.091em 1.455em 0.182em;
+  font-size: 0.6875em;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--wm-muted) 55%, transparent);
+}
+
+.wm-side-foot {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  border-top: 0.5px solid var(--wm-line);
+  padding: 1.375em 1.5em 1.375em 1.5em;
+}
+.wm-avatar {
+  display: flex;
+  height: 2.667em;
+  width: 2.667em;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--wm-primary) 28%, transparent);
+  font-size: 0.75em;
+  font-weight: 600;
+  color: #93b4fd;
+}
+.wm-side-name { font-size: 0.9375em; font-weight: 500; line-height: 1.375; }
+
+/* ── school page ─────────────────────────────────────────────────────── */
+.wm-page { flex: 1; min-width: 0; padding: 3em; }
+
+.wm-hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3.2;
+  margin-bottom: 2.25em;
+  overflow: hidden;
+  border-radius: 0.75em;
+  background: #171717;
+}
+.wm-hero-img { object-fit: cover; object-position: 50% 44%; }
+
+/* Frosted black in both themes, so it always has the photo to sit against. */
+.wm-plate {
+  position: absolute;
+  left: 1.25em;
+  top: 1.25em;
+  max-width: 70%;
+  border-radius: 0.5em;
+  background: rgb(0 0 0 / 0.65);
+  backdrop-filter: blur(3px);
+  padding: 0.875em 1.25em;
+}
+.wm-school {
+  margin: 0;
+  font-family: var(--font-eb-garamond), Garamond, serif;
+  font-size: 1.875em;
+  /* the app's h1 carries no weight class, so it sits at the body's 400 */
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+.wm-fact { margin-top: 0.375em; display: flex; align-items: center; gap: 0.5em; }
+.wm-swatches { display: flex; flex-shrink: 0; align-items: center; gap: 0.375em; }
+.wm-swatches span {
+  height: 0.75em;
+  width: 0.75em;
+  border-radius: 0.1875em;
+  border: 1px solid rgb(255 255 255 / 0.25);
+}
+.wm-fact p { margin: 0; font-size: 0.875em; color: rgb(255 255 255 / 0.85); }
+
+.wm-strip {
+  position: absolute;
+  bottom: 1.25em;
+  left: 1.25em;
+  max-width: calc(100% - 2.5em);
+  overflow: hidden;
+  border-radius: 0.5em;
+  background: rgb(0 0 0 / 0.65);
+  backdrop-filter: blur(3px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+.wm-stat {
+  display: flex;
+  min-width: 6.5em;
+  flex-direction: column;
+  gap: 0.25em;
+  padding: 0.75em 1em;
+  border-right: 1px solid rgb(255 255 255 / 0.1);
+}
+.wm-stat:last-child { border-right: none; }
+.wm-stat-label {
+  font-size: 0.5625em;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.55);
+}
+.wm-stat-value { font-size: 0.875em; color: #fff; font-variant-numeric: tabular-nums; }
+
+.wm-credit {
+  position: absolute;
+  bottom: 1.25em;
+  right: 1.25em;
+  display: flex;
+  height: 2.182em;
+  width: 2.182em;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: rgb(0 0 0 / 0.7);
+  backdrop-filter: blur(3px);
+  font-size: 0.6875em;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.7);
+}
+
+/* Majors stretch; plan, deadline and progress are sized to their content. */
+.wm-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  gap: 1.5em;
+  align-items: end;
+}
+.wm-field { display: flex; flex-direction: column; gap: 0.375em; min-width: 0; }
+.wm-label {
+  font-size: 0.6875em;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--wm-muted);
+}
+.wm-box {
+  display: flex;
+  width: 100%;
+  min-height: 2.571em;
+  height: 2.571em;
+  align-items: center;
+  gap: 0.571em;
+  border-radius: 0.429em;
+  background: var(--wm-muted-30);
+  padding: 0.571em 0.714em;
+  font-size: 0.875em;
+  text-align: left;
+}
+.wm-box svg {
+  height: 0.75em;
+  width: 0.75em;
+  color: var(--wm-muted);
+  transform: rotate(90deg);
+}
+/* pr-8 in the app: the chevron sits in that gutter */
+.wm-box-split { justify-content: space-between; padding-right: 2.286em; }
+.wm-box-deadline { min-width: 11.43em; }
+/* The app's unconfirmed-major tag: italic Rubik in a pill on muted/60 — not
+   serif, despite the serif used for the school name above it. */
+.wm-major {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--wm-rail) 60%, transparent);
+  padding: 0.167em 0.667em;
+  font-style: italic;
+  font-size: 0.857em;
+  font-weight: 500;
+  color: var(--wm-muted);
+  white-space: nowrap;
+}
+.wm-progress {
+  display: inline-flex;
+  width: fit-content;
+  height: 3em;
+  align-items: center;
+  gap: 0.5em;
+  border-radius: 0.5em;
+  padding: 0 0.833em;
+  font-size: 0.75em;
+  font-weight: 500;
+  background: var(--wm-chip-open-bg);
+  color: var(--wm-chip-open-fg);
+}
+
+.wm-dot {
+  height: 0.5em;
+  width: 0.5em;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--wm-dot-open);
+}
+.wm-dot-open { background: var(--wm-dot-open); }
+.wm-dot-done { background: var(--wm-dot-done); }
+.wm-dot-none { background: var(--wm-dot-none); }
+
+.wm-section { margin-top: 2em; }
+.wm-listrow {
+  margin-top: 0.5em;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.75em;
+  border-radius: 0.5em;
+  background: var(--wm-muted-40);
+  padding: 0.75em 1em;
+}
+.wm-listrow-text { font-size: 0.875em; }
+
+.wm-chips { margin-top: 0.5em; display: flex; align-items: center; gap: 0.75em; }
+.wm-count-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.429em;
+  border-radius: 0.429em;
+  padding: 0.429em 0.857em;
+  font-size: 0.875em;
+  font-weight: 500;
+}
+/* w-1.5 in the app's status map — smaller than the 8px row dots */
+.wm-count-chip .wm-dot { height: 0.429em; width: 0.429em; }
+.wm-count-chip b { margin-left: 0.143em; font-weight: 500; font-variant-numeric: tabular-nums; }
+.wm-count-chip[data-kind="none"] { background: var(--wm-chip-none-bg); color: var(--wm-chip-none-fg); }
+.wm-count-chip[data-kind="open"] { background: var(--wm-chip-open-bg); color: var(--wm-chip-open-fg); }
+.wm-count-chip[data-kind="done"] { background: var(--wm-chip-done-bg); color: var(--wm-chip-done-fg); }
+
+.wm-actions { margin-left: auto; display: flex; align-items: center; gap: 0.5em; }
+.wm-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.429em;
+  border-radius: 0.429em;
+  background: var(--wm-muted-40);
+  padding: 0.429em 0.857em;
+  font-size: 0.875em;
+  white-space: nowrap;
+  color: var(--wm-fg);
+}
+.wm-action svg { height: 0.929em; width: 0.929em; flex-shrink: 0; }
+
+.wm-essays { margin-top: 0.5em; display: flex; flex-direction: column; gap: 0.5em; }
+.wm-essay {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  border-radius: 0.5em;
+  background: var(--wm-muted-40);
+  padding: 0.75em 2.5em 0.75em 1em;
+}
+.wm-essay > svg { height: 0.875em; width: 0.875em; flex-shrink: 0; color: var(--wm-muted); }
+.wm-essay-body { flex: 1; min-width: 0; }
+.wm-essay-body p {
+  margin: 0;
+  font-size: 0.875em;
+  line-height: 1.625;
+}
+.wm-essay-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-top: 0.167em;
+  font-size: 0.75em;
+  color: var(--wm-muted);
+}
+.wm-tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  background: var(--wm-muted-full);
+  color: var(--wm-muted);
+  padding: 0.2em 0.8em;
+  font-size: 0.833em;
+  font-weight: 500;
+}
+
+/* Dark mode, straight from the app's own .dark block. */
+.liondine[data-theme="dark"] {
+  --ld-panel: #171717;
+  --ld-surface: #262626;
+  --ld-foreground: #fafafa;
+  --ld-muted: #a3a3a3;
+  --ld-line: #404040;
+  --ld-soft: #404040;
+  --ld-brand: #fafafa;
+  --ld-vegan: #2fd17a;
+  --ld-vegetarian: #4ea2ff;
+  --ld-halal: #ff5a57;
+  --ld-gf: #9a74ff;
+  background: #0a0a0a;
+}
+.liondine[data-theme="dark"] .liondine-diet,
+.liondine[data-theme="dark"] .liondine-tag {
+  background: color-mix(in srgb, var(--d) 20%, transparent);
+}
+.liondine[data-theme="dark"] .liondine-diet[data-on="true"] { color: #0a0a0a; }
+.liondine[data-theme="dark"] .liondine-dot { background: #171717; }
+.liondine[data-theme="dark"] .liondine-search { color: #737373; }
+
+/* A chosen hall fills in, like the real combobox. */
+.liondine-hall[data-active="true"] { background: #e5e5e5; }
+.liondine[data-theme="dark"] .liondine-hall[data-active="true"] { background: #404040; }
+
+/* With the tray open the app dims everything behind it. */
+.liondine-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgb(0 0 0 / 0.4);
+  backdrop-filter: blur(2px);
+}
+.liondine-tray { z-index: 2; }
+.liondine-tray-list { padding: 0.5em; }
+.liondine-tray-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75em;
+  border-radius: 1em;
+  padding: 0.5em 0.75em;
+}
+.liondine-tray-item b {
+  display: block;
+  font-size: 0.875em;
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--ld-muted);
+  text-underline-offset: 4px;
+}
+.liondine-tray-item small {
+  margin-top: 0.125em;
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  font-size: 0.75em;
+  color: var(--ld-muted);
+}
+.liondine-x { flex-shrink: 0; color: var(--ld-muted); font-size: 0.875em; }
+.liondine-x svg { height: calc(var(--u) * 0.875); width: calc(var(--u) * 0.875); }
+
+/* The "Your alerts" screen. */
+.liondine-back {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.25);
+  font-size: 0.875em;
+  color: var(--ld-muted);
+}
+.liondine-back svg { height: calc(var(--u) * 0.875); width: calc(var(--u) * 0.875); }
+.liondine-plain-title {
+  margin-top: var(--u);
+  font-family: var(--font-jakarta), sans-serif;
+  font-weight: 700;
+  font-size: 2.25em;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  word-spacing: 0.2em;
+  color: var(--ld-brand);
+}
+/* The list sits in one surface card with hairline dividers, like the real
+   `divide-y divide-line rounded-2xl bg-surface px-4`. */
+.liondine-alert-list {
+  margin-top: 1em;
+  border-radius: 1em;
+  background: var(--ld-surface);
+  padding: 0 1em;
+}
+.liondine-alert {
+  padding: var(--u) 0;
+  border-top: 1px solid var(--ld-line);
+}
+.liondine-alert:first-child { border-top: 0; }
+.liondine-alert-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--u); }
+.liondine-alert b { display: block; font-weight: 500; }
+.liondine-alert small { margin-top: calc(var(--u) * 0.125); display: block; font-size: 0.875em; color: var(--ld-muted); }
+.liondine-alert small + small { margin-top: calc(var(--u) * 0.5); display: flex; align-items: center; gap: calc(var(--u) * 0.25); }
+.liondine-alert small svg { height: calc(var(--u) * 0.875); width: calc(var(--u) * 0.875); vertical-align: middle; }
+.liondine-remove {
+  flex-shrink: 0;
+  font-size: 0.875em;
+  color: var(--ld-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Hover slideshow: the screens fan out to the bottom-right, and hovering one
+   brings it back to the front. Padding leaves room for the fan so nothing
+   escapes the container. */
+/* Every screen stacked one per row, full width. */
+.liondine-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1em;
+  width: 100%;
+}
+
+/* ── Wordmuse: the other screens ───────────────────────────────────────────
+   Marketing hero, footer, about, sign-in and the essay editor. Same approach
+   as the school page: tokens and boxes out of ~/College-Essay-AI/Wordmuse,
+   sized in em off a container-query root. These windows were captured at
+   ~1600x871 CSS px, so 1cqw is 1em = 16px at that width. */
+.wms {
+  container-type: inline-size;
+  position: relative;
+  /* matched to csi's frame, as with the school page above */
+  aspect-ratio: 1.6;
+  overflow: hidden;
+  background: var(--w-bg);
+  --w-primary: #375bb4;
+  --w-on-primary: #faf7f4;
+}
+.wms[data-theme="dark"] {
+  --w-bg: #1a1a19;
+  --w-fg: #f5f5f5;
+  --w-muted: #d6d6d6;
+  --w-dim: #9c9c9c;
+  --w-border: #4a4a4a;
+  --w-card: #262626;
+  --w-panel: #1f1f1f;
+  --w-grid: rgb(74 74 74 / 0.4);
+}
+.wms[data-theme="light"] {
+  --w-bg: #fcfcfb;
+  --w-fg: #262625;
+  --w-muted: #6a6762;
+  --w-dim: #8d8a85;
+  --w-border: #ebebeb;
+  --w-card: #fbfbf9;
+  --w-panel: #f2f0ee;
+  --w-grid: rgb(214 214 214 / 0.55);
+}
+
+.wms-inner {
+  position: absolute;
+  inset: 0;
+  /* 1.0855cqw => 16px once the frame is at its real 1474px width */
+  font-size: 1.0855cqw;
+  color: var(--w-fg);
+  font-family: var(--font-rubik), system-ui, sans-serif;
+  line-height: 1.5;
+  letter-spacing: -0.03em;
+  word-spacing: normal;
+  text-transform: none;
+}
+
+/* the app's faint 44px grid, drawn from --border at 40% */
+.wms-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--w-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--w-grid) 1px, transparent 1px);
+  background-size: 2.75em 2.75em;
+}
+
+/* ── nav ─────────────────────────────────────────────────────────────── */
+.wms-navwrap {
+  position: absolute;
+  top: 1em;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  padding-inline: 1em;
+}
+.wms-nav {
+  display: flex;
+  width: 100%;
+  max-width: 72em;
+  align-items: center;
+  gap: 1.5em;
+  border: 2px solid var(--w-border);
+  border-radius: 0.75em;
+  background: var(--w-bg);
+  padding: 1em 1.5em;
+}
+/* The footer's pill is dark on the light page, so it carries the dark tokens
+   rather than the page's. */
+.wms-nav[data-dark] {
+  border-color: #1a1a19;
+  background: #1a1a19;
+  color: #f5f5f5;
+}
+.wms-nav[data-dark] .wms-navlink svg,
+.wms-nav[data-dark] .wms-themebtn { color: #d6d6d6; }
+
+.wms-logo {
+  display: inline-block;
+  width: fit-content;
+  flex-shrink: 0;
+  border-radius: 0.125em;
+  background: var(--w-primary);
+  padding: 0.5em 0.75em 0.25em;
+  line-height: 1.5;
+  color: var(--w-on-primary);
+}
+.wms-logo-text {
+  font-family: var(--font-eb-garamond), Garamond, serif;
+  font-size: 1.5em;
+  font-weight: 500;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+}
+.wms-logo-text i { font-style: italic; margin-right: -0.115em; }
+/* the sign-in stamp is this same stamp at scale-125 */
+.wms-logo-lg { transform: scale(1.25); transform-origin: center; }
+
+.wms-navlinks { display: flex; align-items: center; gap: 0.25em; }
+.wms-navlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.286em;
+  border-radius: 0.429em;
+  padding: 0.571em 0.857em;
+  font-size: 0.875em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.wms-navlink svg { height: 0.857em; width: 0.857em; color: var(--w-muted); }
+
+.wms-navright { margin-left: auto; display: flex; align-items: center; gap: 1em; }
+.wms-themebtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.25em;
+  width: 2.25em;
+  border-radius: 0.375em;
+  color: var(--w-fg);
+}
+.wms-themebtn[data-boxed="true"] { border: 2px solid var(--w-primary); }
+.wms-themebtn svg { height: 1.125em; width: 1.125em; }
+.wms-signin { font-size: 0.875em; font-weight: 500; white-space: nowrap; }
+.wms-cta {
+  border-radius: 0.429em;
+  background: var(--w-primary);
+  padding: 0.714em 1.143em;
+  font-size: 0.875em;
+  font-weight: 500;
+  color: var(--w-on-primary);
+  white-space: nowrap;
+}
+
+/* ── landing hero ────────────────────────────────────────────────────── */
+.wms-hero {
+  position: absolute;
+  left: 2.5em;
+  top: 13em;
+  z-index: 2;
+  width: 30em;
+}
+.wms-hero-title {
+  margin: 0 0 2.5em;
+  font-family: var(--font-eb-garamond), Garamond, serif;
+  font-size: 3.75em;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+.wms-hero-title i { font-style: italic; }
+.wms-hero-copy {
+  margin: 0;
+  max-width: 28em;
+  font-size: 1em;
+  line-height: 1.625;
+  color: var(--w-muted);
+}
+.wms-hero-copy strong { font-weight: 600; color: var(--w-fg); }
+.wms-dotted {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.wms-hero-btns { margin-top: 2.5em; display: flex; align-items: center; gap: 0.75em; }
+.wms-btn-primary,
+.wms-btn-ghost {
+  border-radius: 0.375em;
+  padding: 0.625em 1.25em;
+  font-size: 1em;
+  font-weight: 500;
+}
+.wms-btn-primary { background: var(--w-primary); color: var(--w-on-primary); }
+.wms-btn-ghost { border: 1px solid var(--w-border); background: var(--w-card); color: var(--w-fg); }
+
+/* bottom-40 left-10 in the app, under the hero's own column */
+.wms-statsblock { position: absolute; left: 2.5em; bottom: 5.5em; z-index: 2; }
+.wms-powered {
+  margin: 0;
+  font-size: 0.75em;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--w-muted);
+}
+.wms-stats { margin: 1.25em 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.875em; }
+.wms-stats li { display: flex; align-items: baseline; gap: 0.75em; }
+.wms-stat-lead { font-family: var(--font-rubik), sans-serif; font-size: 1.125em; color: var(--w-muted); }
+.wms-stat-value {
+  font-family: var(--font-eb-garamond), Garamond, serif;
+  font-size: 3em;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.wms-stat-label { font-size: 1.125em; color: var(--w-muted); }
+
+/* ── mind map ────────────────────────────────────────────────────────── */
+/* The real graph's clusters sit right of the hero copy — Chaim lands around
+   67% of the window — so the map box starts a third of the way in. */
+.wms-map {
+  position: absolute;
+  inset: 6em 0 0 32%;
+  z-index: 1;
+  pointer-events: none;
+}
+.wms-map-edges { position: absolute; inset: 0; height: 100%; width: 100%; }
+.wms-map-edges line { stroke: rgb(163 163 163 / 0.3); stroke-width: 0.08; }
+.wms-node {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.375em;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+.wms-node b { display: block; border-radius: 9999px; background: #a3a3a3; }
+.wms-node em { font-style: normal; }
+.wms-node-root b { height: 1.75em; width: 1.75em; background: #a3a3a3; }
+.wms-node-root em { font-size: 0.875em; color: var(--w-fg); }
+.wms-node-hub b { height: 1.375em; width: 1.375em; }
+.wms-node-hub em { font-size: 0.8125em; color: var(--w-fg); }
+.wms-node-leaf b { height: 0.5em; width: 0.5em; }
+.wms-node-leaf em { font-size: 0.6875em; color: var(--w-dim); }
+
+/* ── footer ──────────────────────────────────────────────────────────── */
+/* the footer runs on --rising-card-bg, a warmer white than the page */
+.wms[data-theme="light"]:has(.wms-wordmark) { --w-bg: #fcf7f5; }
+.wms-faq {
+  position: absolute;
+  top: 8.5em;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  /* 48.6% of the window — in THIS element units, since it sets 1.5em itself */
+  width: 29.9em;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-eb-garamond), Garamond, serif;
+  font-size: 1.5em;
+  color: var(--w-fg);
+}
+.wms-plus { font-family: var(--font-rubik), sans-serif; font-size: 0.75em; color: var(--w-muted); }
+
+.wms-footcols {
+  position: absolute;
+  top: 24em;
+  left: 6em;
+  right: 6em;
+  display: flex;
+  gap: 4em;
+}
+.wms-footcol { display: flex; flex-direction: column; gap: 0.5em; font-size: 0.875em; color: rgb(26 26 26 / 0.5); }
+.wms-footcol-wide { flex: 1; }
+.wms-foothead { margin-bottom: 0.5em; font-weight: 600; color: #1a1a1a; }
+.wms-footcol p { margin: 0; }
+
+.wms-wordmark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  line-height: 0.85;
+}
+.wms-wordmark-text {
+  display: block;
+  font-family: var(--font-eb-garamond), Garamond, serif;
+  /* clamp(80px, 18vw, 260px) in the app, which clamps at this window width */
+  font-size: 16.25em;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: var(--w-primary);
+}
+.wms-wordmark-tag {
+  position: absolute;
+  left: 50.5%;
+  top: 0.5em;
+  font-family: var(--font-eb-garamond), Garamond, serif;
+  font-style: italic;
+  font-size: 2.25em;
+  font-weight: 500;
+  color: var(--w-primary);
+}
+
+/* ── about ───────────────────────────────────────────────────────────── */
+.wms-about {
+  position: absolute;
+  inset: 8.5em 0 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21.25em;
+  gap: 3em;
+  width: 72em;
+  margin-inline: auto;
+  padding-inline: 1.5em;
+}
+.wms-about-prose {
+  font-family: var(--font-eb-garamond), Garamond, serif;
+  font-size: 1.125em;
+  line-height: 1.5;
+}
+.wms-about-prose p { margin: 0 0 1.111em; max-width: 42rem; }
+.wms-about-cut { opacity: 0.85; }
+.wms-figure { margin: 0; }
+.wms-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--w-border);
+  border-radius: 0.75em;
+}
+.wms-figure figcaption { margin-top: 0.75em; font-size: 0.875em; color: var(--w-muted); }
+.wms-figure figcaption p { margin: 0 0 0.571em; }
+
+/* ── sign in ─────────────────────────────────────────────────────────── */
+.wms-auth { position: absolute; inset: 0; display: flex; }
+.wms-auth-col {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wms-auth-back {
+  position: absolute;
+  top: 2em;
+  left: 3.5em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375em;
+  font-size: 1em;
+  color: var(--w-muted);
+}
+.wms-auth-back svg { height: 1.125em; width: 1.125em; }
+.wms-auth-card { width: 28em; text-align: center; }
+.wms-auth-card .wms-logo { margin-inline: auto; }
+.wms-auth-tag { margin: 1.5em 0 0; font-size: 1em; color: var(--w-muted); }
+
+.wms-field {
+  margin-top: 1em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 3.5em;
+  border: 1px solid var(--w-border);
+  border-radius: 0.375em;
+  background: #fff;
+  padding-inline: 1em;
+  text-align: left;
+  font-size: 1em;
+  color: var(--w-dim);
+}
+.wms-field:first-of-type { margin-top: 3em; }
+.wms-field svg { height: 1.125em; width: 1.125em; color: var(--w-muted); }
+.wms-auth-forgot { margin: 0.5em 0 0; text-align: right; font-size: 0.875em; color: var(--w-muted); }
+.wms-auth-submit {
+  margin-top: 1.5em;
+  display: block;
+  border-radius: 0.375em;
+  background: var(--w-primary);
+  padding: 0.75em 1em;
+  font-size: 1em;
+  font-weight: 500;
+  color: var(--w-on-primary);
+}
+.wms-auth-or {
+  margin: 1.25em 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  font-size: 0.875em;
+  color: var(--w-muted);
+}
+.wms-auth-or span { height: 1px; flex: 1; background: var(--w-border); }
+.wms-auth-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75em;
+  border-radius: 0.375em;
+  background: #f1f0ee;
+  padding: 0.75em 1em;
+  font-size: 1em;
+  font-weight: 500;
+}
+.wms-i-google { height: 1.25em; width: 1.25em; }
+.wms-auth-foot { margin: 1.5em 0 0; font-size: 0.875em; color: var(--w-muted); }
+.wms-auth-foot u { color: var(--w-fg); }
+
+/* the app tiles its own monogram over the brand blue at 160px */
+.wms-auth-panel {
+  width: 50%;
+  background-color: var(--w-primary);
+  background-image: url("/projects/wordmuse/wm-monogram.svg");
+  background-size: 10em 10em;
+  background-position: 1.25em 1.25em;
+  background-repeat: repeat;
+}
+
+/* ── essay editor ────────────────────────────────────────────────────── */
+.wms-ed { position: absolute; inset: 0; }
+.wms-ed-back { position: absolute; top: 1.5em; left: 2.5em; color: var(--w-muted); }
+.wms-ed-back svg { height: 1.25em; width: 1.25em; }
+.wms-ed-bar {
+  position: absolute;
+  top: 1.25em;
+  right: 5.5em;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.wms-ed-saved { display: inline-flex; align-items: center; gap: 0.375em; font-size: 0.875em; color: var(--w-muted); }
+.wms-ed-saved svg { height: 1em; width: 1em; }
+.wms-ed-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.429em;
+  height: 2.571em;
+  border-radius: 0.5em;
+  background: var(--w-panel);
+  padding-inline: 0.857em;
+  font-size: 0.875em;
+  color: var(--w-muted);
+}
+.wms-ed-chip svg { height: 1em; width: 1em; }
+
+.wms-ed-col { position: absolute; top: 4.5em; left: 22.5em; width: 52em; }
+.wms-ed-title {
+  margin: 0 0 1.5em;
+  font-size: 2.25em;
+  font-weight: 500;
+  line-height: 1.111;
+  letter-spacing: -0.025em;
+}
+.wms-ed-meta { display: flex; flex-direction: column; gap: 0.875em; }
+.wms-ed-row { display: flex; align-items: flex-start; gap: 1em; }
+.wms-ed-label {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5em;
+  width: 10.667em;
+  font-size: 0.75em;
+  font-weight: 500;
+  line-height: 1.667;
+  color: var(--w-muted);
+}
+.wms-ed-label svg { height: 1.333em; width: 1.333em; }
+.wms-ed-value { min-width: 0; flex: 1; font-size: 0.875em; line-height: 1.429; }
+.wms-ed-draft,
+.wms-ed-status { display: inline-flex; align-items: center; gap: 0.571em; min-height: 2.286em; }
+.wms-ed-draft b,
+.wms-ed-status b { font-weight: 500; }
+.wms-ed-master {
+  border-radius: 0.25em;
+  background: var(--w-panel);
+  padding: 0.167em 0.5em;
+  font-size: 0.857em;
+  color: var(--w-muted);
+}
+.wms-ed-dot { height: 0.5em; width: 0.5em; border-radius: 9999px; background: #51a2ff; }
+.wms-ed-draft svg,
+.wms-ed-status svg { height: 0.857em; width: 0.857em; color: var(--w-muted); }
+.wms-ed-apply {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.375em;
+  background: var(--w-panel);
+  padding: 0.5em 0.857em;
+}
+
+.wms-ed-toolbar {
+  margin-top: 2.5em;
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  border-bottom: 1px solid var(--w-border);
+  padding-bottom: 0.75em;
+}
+.wms-ed-tool { width: 1.75em; text-align: center; font-size: 0.875em; color: var(--w-muted); }
+.wms-ed-b { font-weight: 700; }
+.wms-ed-i { font-style: italic; }
+.wms-ed-u { text-decoration: underline; text-underline-offset: 0.2em; }
+.wms-ed-mic { color: var(--w-muted); }
+.wms-ed-mic svg { height: 1em; width: 1em; }
+.wms-ed-sep { height: 1.25em; width: 1px; background: var(--w-border); }
+.wms-ed-select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.571em;
+  min-width: 9.5em;
+  height: 2.286em;
+  border-radius: 0.375em;
+  background: var(--w-panel);
+  padding-inline: 0.857em;
+  font-size: 0.875em;
+}
+.wms-ed-select-sm { min-width: 4.5em; }
+.wms-ed-select svg { height: 0.857em; width: 0.857em; color: var(--w-muted); }
+.wms-ed-count {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.333em;
+  font-size: 0.75em;
+  font-variant-numeric: tabular-nums;
+}
+.wms-ed-count b { font-weight: 400; color: #ff6467; }
+.wms-ed-count svg { height: 1.167em; width: 1.167em; color: var(--w-muted); }
+.wms-ed-max { color: var(--w-muted); }
+.wms-ed-zen { display: inline-flex; align-items: center; gap: 0.429em; font-size: 0.875em; font-weight: 500; }
+.wms-ed-zen svg { height: 0.857em; width: 0.857em; }
+
+.wms-ed-body { margin-top: 2.5em; font-size: 1em; line-height: 1.75; }
+.wms-ed-body p { margin: 0 0 2em; }
+
+.wms-ed-rail {
+  position: absolute;
+  top: 1.25em;
+  right: 1.25em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1em;
+  color: var(--w-muted);
+}
+.wms-ed-rail svg { height: 1em; width: 1em; transform: rotate(90deg); }
+.wms-ed-railtext {
+  writing-mode: vertical-rl;
+  font-size: 0.6875em;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ── click a replica to enlarge it ─────────────────────────────────────── */
+.screen-zoom-host .wordmuse,
+.screen-zoom-host .wms,
+.screen-zoom-host .liondine,
+.screen-zoom-host [class*="root"] { cursor: pointer; }
+
+.screen-zoom-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: #000;
+  cursor: pointer;
+}
+.screen-zoom-overlay[data-open] { display: flex; }
+
+/* Edge to edge: the frame keeps its own aspect, so it takes the full width and
+   the viewport height caps it, which fills the screen on a 16:10 display and
+   leaves bars rather than cropping the replica on any other. */
+.screen-zoom-holder {
+  width: 100%;
+  max-width: min(100vw, calc(100vh * 1.6));
+}
+
+/* The clone lives outside .screen-zoom-host, so it inherits none of the host's
+   cursor; its own elements would otherwise show the default arrow. Everything
+   in the overlay is the same single click target. */
+.screen-zoom-overlay,
+.screen-zoom-overlay :where(*) {
+  cursor: pointer;
 }

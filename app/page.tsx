@@ -1,5 +1,6 @@
 import AsciiCube from "./AsciiCube";
 import PapercutButton from "./PapercutButton";
+import SectionNav from "./SectionNav";
 import Socials from "./Socials";
 
 const sections = [
@@ -7,18 +8,14 @@ const sections = [
     title: "about me",
     lines: [
       [
-        <>
-          i like{" "}
-          <span className="group cursor-default">
-            <span className="group-hover:hidden">building</span>
-            <span className="hidden group-hover:inline">coming soon</span>
-          </span>
-        </>,
+        "i like building",
         "math",
         "biology",
+        "design",
       ],
       [
         "jjk",
+        "aot",
         <PapercutButton key="lp" />,
         "calvin harris",
         "hades I and II",
@@ -28,11 +25,14 @@ const sections = [
   },
   {
     title: "school",
-    lines: [["i'm an incoming freshman at", "columbia university", "in new york city."]],
+    lines: [
+      ["i'm a freshman at", "columbia university", "in new york city,"],
+      ["majoring in math."],
+    ],
   },
   {
     title: "work",
-    lines: [["mskcc", "live, by po-shen loh"]],
+    lines: [["pareto fellow", "sperm racing", "mskcc", "live, by po-shen loh"]],
   },
   {
     title: "favorite drink",
@@ -42,8 +42,9 @@ const sections = [
 
 export default function Home() {
   return (
-    <main className="min-h-screen flex-1 p-6 sm:p-10 flex flex-col items-stretch gap-8 md:flex-row md:justify-between">
-      <div className="font-[family-name:var(--font-jakarta)] lowercase text-white">
+    <main className="relative min-h-screen flex-1 p-6 sm:p-10 flex flex-col items-stretch gap-8 md:flex-row md:justify-between">
+      <SectionNav />
+      <div className="font-[family-name:var(--font-jakarta)] lowercase text-white md:shrink-0">
         <h1 className="font-display leading-none tracking-wide" style={{ fontSize: 'clamp(100px, 25vw, 150px)', letterSpacing: '0.03em' }}>
             傅<span className="ml-[0.3em]">健宸</span>
         </h1>

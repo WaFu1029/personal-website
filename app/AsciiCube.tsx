@@ -104,8 +104,10 @@ export default function AsciiCube() {
     return () => cancelAnimationFrame(raf.current);
   }, []);
 
+  // min-w-0 so the pre's huge intrinsic width yields to the text column
+  // instead of crushing it; overflow-hidden keeps it from spilling out
   return (
-    <div className="flex items-center justify-center translate-y-0 scale-150 md:scale-100 md:h-full md:-translate-y-10">
+    <div className="flex min-w-0 items-center justify-center overflow-hidden translate-y-0 scale-150 md:scale-100 md:h-full md:-translate-y-10">
       <pre
         aria-hidden
         className="select-none font-mono leading-none text-white"
