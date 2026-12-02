@@ -1780,10 +1780,11 @@ body {
   background: color-mix(in oklab, oklch(0.285 0 0) 30%, transparent);
 }
 
-/* The brand blue, now an inset field on the light ground rather than filling the
+/* The brand blue, an inset field on the light ground rather than filling the
    quadrant, with the two accents flush into its bottom-right corner. The canvas
-   insets it 38.41 left and right; 26.53 top and bottom is what its own height
-   works out to, so the block is centred in the quadrant. */
+   insets it 38.41 at the sides but only 26.53 top and bottom; the frame is even
+   on all four here instead, at the sides' value, which costs the field some
+   height. */
 .wordmuse-tile-brand {
   position: relative;
   height: 100%;
@@ -1793,10 +1794,7 @@ body {
 
 .wordmuse-tile-brand-field {
   position: absolute;
-  top: calc(26.53 * var(--tu));
-  right: calc(38.41 * var(--tu));
-  left: calc(38.41 * var(--tu));
-  height: calc(253.1 * var(--tu));
+  inset: calc(38.41 * var(--tu));
   background: #2a5cba;
 }
 
