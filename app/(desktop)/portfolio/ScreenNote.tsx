@@ -4,23 +4,30 @@
  * than the replica's, so it reads as Warren talking about the work, not as
  * part of the app being shown.
  *
- * Three columns, with the writing in the first: the right two-thirds are left
- * open for a style tile. The width comes from the column rather than a `ch`
- * measure, so when the tile lands beside it the two stay locked to the same
- * thirds instead of drifting apart as the page resizes.
+ * Three columns, with the writing in the first and the style tile across the
+ * other two. The writing's width comes from its column rather than a `ch`
+ * measure, so the two stay locked to the same thirds instead of drifting apart
+ * as the page resizes.
  */
-export default function ScreenNote({ children }: { children: React.ReactNode }) {
+export default function ScreenNote({
+  children,
+  tile,
+}: {
+  children: React.ReactNode;
+  /** The project's style tile, across the right two-thirds. */
+  tile?: React.ReactNode;
+}) {
   return (
-    // Not centred in the gap: the writing starts near the screen it is about
-    // and the open space falls below it. `items-start` so a taller style tile
-    // beside it later pulls neither column off that top line.
-    <div className="grid grid-cols-1 items-start gap-10 pt-10 pb-20 sm:grid-cols-3 sm:pt-24 sm:pb-72">
+    // `items-start` so the writing and a taller tile share the same top line
+    // rather than the shorter one centring against it.
+    <div className="grid grid-cols-1 items-start gap-10 py-12 sm:grid-cols-3 sm:py-32">
       <p
         className="text-xs font-normal leading-snug sm:text-xl"
         style={{ letterSpacing: "-0.07em" }}
       >
         {children}
       </p>
+      {tile && <div className="sm:col-span-2">{tile}</div>}
     </div>
   );
 }

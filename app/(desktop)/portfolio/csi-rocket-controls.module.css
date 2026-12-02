@@ -1436,3 +1436,178 @@
   font-size: 0.75em;
   color: var(--text-dim);
 }
+
+/* ── Style tile ─────────────────────────────────────────────────────────────
+   The specimen board that sits beside the written rationale, built from the
+   Figma file (node 1:61): the type in both themes, a panel sample, the accent
+   ramp, and two telemetry readouts.
+
+   Laid out in the design's own pixels — --u is one canvas px, so every number
+   below is the number on the canvas. calc() rather than `em` for the same
+   reason as the replica above: an `em` length on an element that sets its own
+   font-size resolves against that size, not the root. */
+.styleTile {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 889.673 / 632.237;
+}
+
+/* Absolute, because aspect-ratio yields to content: an in-flow child taller
+   than the ratio stretches the box instead of being contained by it. */
+.styleTileInner {
+  --u: calc(100cqw / 889.673);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: calc(434.143 * var(--u)) calc(434.143 * var(--u));
+  grid-template-rows: calc(306.159 * var(--u)) calc(306.16 * var(--u));
+  column-gap: calc(21.33 * var(--u));
+  row-gap: calc(19.92 * var(--u));
+  font-family: "csiBdoGrotesk", system-ui, sans-serif;
+  font-synthesis: none;
+
+  /* The site sets everything lowercase; a type specimen has to show the case
+     it was drawn with, capitals and all. */
+  text-transform: none;
+}
+
+.tileQuadrant {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.tileLight {
+  background: #fdfdfd;
+  color: #000;
+}
+
+.tileDark {
+  background: #111;
+  color: #fdfdfd;
+}
+
+.tileSpecimen {
+  position: absolute;
+  left: calc(19.46 * var(--u));
+  font-size: calc(20 * var(--u));
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.tileSpecimenMedium {
+  top: calc(11.29 * var(--u));
+  font-weight: 500;
+}
+
+.tileSpecimenBold {
+  top: calc(39.29 * var(--u));
+  font-weight: 700;
+}
+
+/* Left corners only: on the canvas a second, square-cornered rectangle covers
+   this one's right half, and its right edge is flush with the quadrant's. */
+.tilePanel {
+  position: absolute;
+  left: calc(19.46 * var(--u));
+  top: calc(75.36 * var(--u));
+  width: calc(414.687 * var(--u));
+  height: calc(230.801 * var(--u));
+  border-radius: calc(4 * var(--u)) 0 0 calc(4 * var(--u));
+}
+
+.tileLight .tilePanel {
+  background: #f3f3f3;
+}
+
+.tileDark .tilePanel {
+  background: #181818;
+}
+
+/* The dot sits dead centre of the panel, and the label hangs below it rather
+   than the pair being centred together. */
+.tileDot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(22.097 * var(--u));
+  height: calc(22.097 * var(--u));
+  transform: translate(-50%, -50%);
+}
+
+.tileDotImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tileBoom {
+  position: absolute;
+  left: 50%;
+  top: calc(134.4 * var(--u)); /* 209.76 on the canvas, less the panel's 75.36 */
+  transform: translateX(-50%);
+  font-size: calc(20 * var(--u));
+  font-weight: 500;
+  line-height: normal;
+}
+
+.tileLight .tileBoom {
+  color: #111;
+}
+
+/* Seven equal bars. On the canvas each is 44.118 tall and the last two overlap
+   by about 2.7px, which adds to more than the row — equal fractions of the row
+   is what that was reaching for. */
+.tileSwatches {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  height: 100%;
+}
+
+.tileReadouts {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  height: 100%;
+}
+
+.tileReadout {
+  position: relative;
+  overflow: hidden;
+}
+
+.tileReadoutLabel,
+.tileReadoutValue,
+.tileReadoutUnit {
+  position: absolute;
+  font-weight: 500;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.tileReadoutLabel {
+  top: calc(26.3 * var(--u));
+  font-size: calc(18.121 * var(--u));
+  color: #a3a3a3;
+}
+
+.tileReadoutValue {
+  top: calc(41.1 * var(--u));
+  font-size: calc(47.148 * var(--u));
+}
+
+.tileReadoutUnit {
+  top: calc(100.5 * var(--u));
+  font-size: calc(18.121 * var(--u));
+  color: #a3a3a3;
+}
+
+/* The two readouts are a mirrored pair: one ranged left, one right, both
+   inset by the same 20.54 the type above them uses. */
+.tileReadoutStart :is(.tileReadoutLabel, .tileReadoutValue, .tileReadoutUnit) {
+  left: calc(20.54 * var(--u));
+}
+
+.tileReadoutEnd :is(.tileReadoutLabel, .tileReadoutValue, .tileReadoutUnit) {
+  right: calc(20.54 * var(--u));
+}

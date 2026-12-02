@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { ProjectShowcase } from "../media";
+import { ProjectShowcase, projectTile } from "../media";
 import ScreenNote, { LOREM } from "../ScreenNote";
 import { getProject, getProjects } from "@/lib/projects";
 
@@ -76,7 +76,11 @@ export default async function ProjectPage({ params }: Params) {
           <ProjectShowcase
             slug={project.slug}
             alt={project.alt}
-            note={<ScreenNote>{project.description ?? LOREM[0]}</ScreenNote>}
+            note={
+              <ScreenNote tile={projectTile(project.slug)}>
+                {project.description ?? LOREM[0]}
+              </ScreenNote>
+            }
           />
         </div>
       </div>

@@ -1,5 +1,6 @@
 import CsiRocketControlsReplica from "./CsiRocketControlsReplica";
 import { CsiRocketControlsStack } from "./CsiRocketControlsScreens";
+import CsiStyleTile from "./CsiStyleTile";
 import LiondineReplica, { LiondineStack } from "./LiondineReplica";
 import ScreenZoom from "./ScreenZoom";
 import WordmuseReplica from "./WordmuseReplica";
@@ -22,6 +23,18 @@ const STACKS: Record<string, (props: StackProps) => React.ReactNode> = {
   "csi-rocket-controls": CsiRocketControlsStack,
   wordmuse: WordmuseStack,
 };
+
+// A project's style tile, beside its write-up. Each is built from that
+// project's own design file, so they have nothing in common but the slot.
+const TILES: Record<string, () => React.ReactNode> = {
+  "csi-rocket-controls": CsiStyleTile,
+};
+
+/** The project's style tile, or nothing where there isn't one yet. */
+export function projectTile(slug: string): React.ReactNode {
+  const Tile = TILES[slug];
+  return Tile ? <Tile /> : null;
+}
 
 export function ProjectMedia({ slug, alt }: { slug: string; alt: string }) {
   const Media = MEDIA[slug];
