@@ -1408,7 +1408,7 @@ body {
 .wms-ed-label svg { height: 1.333em; width: 1.333em; }
 .wms-ed-value { min-width: 0; flex: 1; font-size: 0.875em; line-height: 1.429; }
 .wms-ed-draft,
-.wms-ed-status { display: inline-flex; align-items: center; gap: 0.571em; min-height: 2.286em; }
+.wms-ed-status { display: inline-flex; align-items: center; gap: 0.4286em; min-height: 2.286em; }
 .wms-ed-draft b,
 .wms-ed-status b { font-weight: 500; }
 .wms-ed-master {
@@ -1751,37 +1751,52 @@ body {
 }
 
 /* The editor's status control, reused rather than redrawn, so it needs a
-   font-size of its own — .wms-ed-status is sized in em off the app's 16px base.
-   The surface under it is the app's own dropdown treatment, lifted off
-   .wms-ed-apply: same radius, same padding, same panel fill. */
+   font-size of its own — .wms-ed-status is sized in em off the app's own base.
+   The surface is the app's SelectPill, read off its source rather than guessed:
+   h-8, rounded-md against a 0.375rem --radius, px-2.5 and bg-muted/30. Those
+   are `em` here on purpose — this element sets the font-size, so an em is the
+   app's own px against its text-sm, which is exactly the ratio wanted. */
 .wordmuse-tile-status {
   display: inline-flex;
   align-items: center;
-  border-radius: calc(0.375 * 28 * var(--tu));
-  padding: calc(0.5 * 28 * var(--tu)) calc(0.857 * 28 * var(--tu));
+  height: 2.286em; /* h-8, 32px against text-sm */
+  border-radius: 0.2857em; /* rounded-md: calc(0.375rem - 2px) = 4px */
+  padding-inline: 0.714em; /* px-2.5, 10px */
   font-size: calc(28 * var(--tu));
 }
 
-.wordmuse-tile-light .wordmuse-tile-status {
-  background: #e7e3df;
+.wordmuse-tile-light .wms.wordmuse-tile-status {
+  background: color-mix(in oklab, oklch(0.905 0.01 58) 30%, transparent);
 }
 
-.wordmuse-tile-dark .wordmuse-tile-status {
-  background: #2a2a28;
+.wordmuse-tile-dark .wms.wordmuse-tile-status {
+  background: color-mix(in oklab, oklch(0.285 0 0) 30%, transparent);
 }
 
-/* The brand blue, with the two accents flush to the bottom edge. */
+/* The brand blue, now an inset field on the light ground rather than filling the
+   quadrant, with the two accents flush into its bottom-right corner. The canvas
+   insets it 38.41 left and right; 26.53 top and bottom is what its own height
+   works out to, so the block is centred in the quadrant. */
 .wordmuse-tile-brand {
   position: relative;
   height: 100%;
   overflow: hidden;
+  background: #fcfcfb;
+}
+
+.wordmuse-tile-brand-field {
+  position: absolute;
+  top: calc(26.53 * var(--tu));
+  right: calc(38.41 * var(--tu));
+  left: calc(38.41 * var(--tu));
+  height: calc(253.1 * var(--tu));
   background: #2a5cba;
 }
 
 .wordmuse-tile-accent {
   position: absolute;
   bottom: 0;
-  height: calc(102.505 * var(--tu));
+  height: calc(84.366 * var(--tu));
 }
 
 /* Two stacked halves, each carrying the wordmark. On the canvas they overlap by

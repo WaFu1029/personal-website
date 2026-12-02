@@ -12,6 +12,10 @@ export type Project = {
   urlLabel: string | null;
   /** The in-depth writeup on the detail page. Null until written. */
   description: string | null;
+  /** The design rationale, beside the style tile, a paragraph per entry. Kept
+   *  apart from `description`, which is the page's meta description and wants
+   *  one line rather than several paragraphs. Null until written. */
+  rationale: string[] | null;
 };
 
 const projects: Project[] = [
@@ -41,6 +45,12 @@ const projects: Project[] = [
     url: null,
     urlLabel: "runs locally, no url",
     description: null,
+    rationale: [
+      "central to this project was the classic tension between form and function. my design philosophies with respect to both converged on the need for simplicity. firing a rocket is dangerous work. you don\u2019t have a ton of time to go searching for stuff. my job was to make the enormous amount of information taken from our sensors easily and instantly accessible.",
+      "there were multiple tactics i employed to this end. you may notice that most of the type has medium weight; i used as little bold fonts as possible. while this may seem counterproductive to making clear ui, if everything is bold, nothing is. bold weight was reserved for short pieces of text, like numbers. if anything was longer than 5\u20136 characters, it was immediately disqualified.",
+      "i also segmented the ui with gray containers (in light mode), and grouped the buttons by their usage in a firing\u2019s timeline. keyboard shortcuts were included so that engineers can quickly switch between the interface\u2019s pages. nothing in this system is drag-and-drop; everything is toggled instantly. my favorite aspect of this design is that there is almost no scrolling anywhere. it is so compact that engineers don\u2019t have to waste valuable firing time on their trackpad.",
+      "by far the most enjoyable part of this process was receiving feedback from our engineers and integrating it into this system. i believe that this ui is better than our previous one, and hope they do as well. two significant additions present in this version are the dynamic P&ID display (artifact 3) and simulation mode (artifact 2). simulation mode was calibrated on previous static fire and cold flow data.",
+    ],
   },
   {
     slug: "liondinealerts",
@@ -52,6 +62,7 @@ const projects: Project[] = [
     url: "https://lionedinealerts.app",
     urlLabel: "liondinealerts.app",
     description: null,
+    rationale: null,
   },
   {
     slug: "wordmuse",
@@ -69,6 +80,7 @@ const projects: Project[] = [
     url: "https://wordmuse.ai",
     urlLabel: "wordmuse.ai",
     description: null,
+    rationale: null,
   },
 ];
 

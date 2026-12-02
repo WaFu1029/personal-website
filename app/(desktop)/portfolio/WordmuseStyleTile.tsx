@@ -107,22 +107,26 @@ export default function WordmuseStyleTile() {
         </div>
 
         <div className="wordmuse-tile-brand">
-          <span
-            className="wordmuse-tile-accent"
-            style={{
-              background: "#ff0028",
-              left: "calc(217.07 * var(--tu))",
-              width: "calc(110.529 * var(--tu))",
-            }}
-          />
-          <span
-            className="wordmuse-tile-accent"
-            style={{
-              background: "#00d88c",
-              left: "calc(327.6 * var(--tu))",
-              width: "calc(106.543 * var(--tu))",
-            }}
-          />
+          <div className="wordmuse-tile-brand-field">
+            {/* Positions are relative to the field, so the canvas's 217.07 and
+                308.04 come in by its own 38.41 inset. */}
+            <span
+              className="wordmuse-tile-accent"
+              style={{
+                background: "#ff0028",
+                left: "calc(178.66 * var(--tu))",
+                width: "calc(90.97 * var(--tu))",
+              }}
+            />
+            <span
+              className="wordmuse-tile-accent"
+              style={{
+                background: "#00d88c",
+                left: "calc(269.63 * var(--tu))",
+                width: "calc(87.69 * var(--tu))",
+              }}
+            />
+          </div>
         </div>
 
         <div className="wordmuse-tile-marks">

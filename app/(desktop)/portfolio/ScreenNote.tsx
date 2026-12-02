@@ -10,10 +10,11 @@
  * as the page resizes.
  */
 export default function ScreenNote({
-  children,
+  paragraphs,
   tile,
 }: {
-  children: React.ReactNode;
+  /** The writing, a paragraph per entry. */
+  paragraphs: string[];
   /** The project's style tile, across the right two-thirds. */
   tile?: React.ReactNode;
 }) {
@@ -21,12 +22,14 @@ export default function ScreenNote({
     // `items-start` so the writing and a taller tile share the same top line
     // rather than the shorter one centring against it.
     <div className="grid grid-cols-1 items-start gap-10 py-8 sm:grid-cols-3 sm:py-20">
-      <p
-        className="text-xs font-normal leading-snug sm:text-xl"
+      <div
+        className="flex flex-col gap-3 text-xs font-normal leading-snug sm:gap-5 sm:text-xl"
         style={{ letterSpacing: "-0.07em" }}
       >
-        {children}
-      </p>
+        {paragraphs.map((paragraph, i) => (
+          <p key={i}>{paragraph}</p>
+        ))}
+      </div>
       {tile && <div className="sm:col-span-2">{tile}</div>}
     </div>
   );

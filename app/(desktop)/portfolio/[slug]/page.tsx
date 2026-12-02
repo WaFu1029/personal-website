@@ -77,9 +77,12 @@ export default async function ProjectPage({ params }: Params) {
             slug={project.slug}
             alt={project.alt}
             note={
-              <ScreenNote tile={projectTile(project.slug)}>
-                {project.description ?? LOREM[0]}
-              </ScreenNote>
+              <ScreenNote
+                tile={projectTile(project.slug)}
+                paragraphs={
+                  project.rationale ?? [project.description ?? LOREM[0]]
+                }
+              />
             }
           />
         </div>
