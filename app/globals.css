@@ -1638,12 +1638,6 @@ body {
   grid-template-rows: repeat(5, 1fr);
 }
 
-.liondine-tile-cards {
-  display: grid;
-  height: 100%;
-  grid-template-rows: 1fr 1fr;
-}
-
 .liondine-tile-slot {
   display: grid;
   overflow: hidden;
@@ -1651,12 +1645,14 @@ body {
 }
 
 /* The real dish card, reused rather than redrawn. It is sized in `em` off the
-   app's own 16px base, so it needs a font-size and a --u of its own; 11.75
-   canvas px leaves it breathing room in the slot the readouts had. */
+   app's own 16px base, so it needs a font-size and a --u of its own. At 23
+   canvas px it fills the quadrant to the same 20.5 inset the type above it
+   uses — the card's height comes from its content, so the base size is what
+   sets it, and the number was measured rather than guessed. */
 .liondine-tile-card {
   width: calc(393.06 * var(--tu));
-  font-size: calc(11.75 * var(--tu));
-  --u: calc(11.75 * var(--tu));
+  font-size: calc(23 * var(--tu));
+  --u: calc(23 * var(--tu));
   color: var(--ld-foreground);
   line-height: 1.5;
 }

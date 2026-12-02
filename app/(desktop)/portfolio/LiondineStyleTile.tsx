@@ -8,8 +8,8 @@
  * below.
  *
  * Where the canvas had the CSI tile's pressure readouts in that last quadrant,
- * this shows what the app's own selected state actually looks like — a picked
- * dish card, in both themes. It is the replica's markup and the real
+ * this shows what the app's own selected state actually looks like — one picked
+ * dish card, dark. It is the replica's markup and the real
  * `.liondine-dish` rules, not a redraw: the ring, the filled dot instead of the
  * `+`, and the servings list all come from the app's own CSS, so the tile can
  * never drift from the thing it documents.
@@ -60,12 +60,12 @@ function Panel() {
   );
 }
 
-/** A picked dish card, in the theme it is given. */
-function PickedDish({ theme }: { theme: "light" | "dark" }) {
+/** A picked dish card, as the app's dark theme draws it. */
+function PickedDish() {
   return (
     <div
       className="liondine liondine-tile-card"
-      data-theme={theme}
+      data-theme="dark"
       data-bare="true"
     >
       <div className="liondine-dish" data-picked="true">
@@ -123,13 +123,8 @@ export default function LiondineStyleTile() {
           ))}
         </div>
 
-        <div className="liondine-tile-cards">
-          <div className="liondine-tile-slot" style={{ background: "#171717" }}>
-            <PickedDish theme="dark" />
-          </div>
-          <div className="liondine-tile-slot" style={{ background: "#fdfdfd" }}>
-            <PickedDish theme="light" />
-          </div>
+        <div className="liondine-tile-slot liondine-tile-dark">
+          <PickedDish />
         </div>
       </div>
     </div>
