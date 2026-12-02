@@ -1,3 +1,5 @@
+import ScreenNoteBody from "./ScreenNoteBody";
+
 /**
  * The writing between screens in a project's stack — the gap where the design
  * rationale for the screen above it goes. Set in the site's own voice rather
@@ -22,14 +24,7 @@ export default function ScreenNote({
     // `items-start` so the writing and a taller tile share the same top line
     // rather than the shorter one centring against it.
     <div className="grid grid-cols-1 items-start gap-10 py-8 sm:grid-cols-3 sm:py-20">
-      <div
-        className="flex flex-col gap-3 text-xs font-normal leading-snug sm:gap-5 sm:text-xl"
-        style={{ letterSpacing: "-0.07em" }}
-      >
-        {paragraphs.map((paragraph, i) => (
-          <p key={i}>{paragraph}</p>
-        ))}
-      </div>
+      <ScreenNoteBody paragraphs={paragraphs} />
       {tile && <div className="sm:col-span-2">{tile}</div>}
     </div>
   );

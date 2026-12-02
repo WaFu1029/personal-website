@@ -1765,6 +1765,13 @@ body {
   font-size: calc(28 * var(--tu));
 }
 
+/* Bold here by choice, not by the app: the editor renders this label at
+   font-medium, and the replica upstairs keeps that. On the tile, at the size a
+   specimen shows it, Warren wants it heavier. */
+.wordmuse-tile-status .wms-ed-status b {
+  font-weight: 700;
+}
+
 .wordmuse-tile-light .wms.wordmuse-tile-status {
   background: color-mix(in oklab, oklch(0.905 0.01 58) 30%, transparent);
 }
