@@ -6,6 +6,7 @@ import LiondineStyleTile from "./LiondineStyleTile";
 import ScreenZoom from "./ScreenZoom";
 import WordmuseReplica from "./WordmuseReplica";
 import { WordmuseStack } from "./WordmuseScreens";
+import WordmuseStyleTile from "./WordmuseStyleTile";
 
 // Each project's media, keyed by slug. These are replicas built from the real
 // codebases rather than screenshots — DOM scales without going soft.
@@ -30,6 +31,7 @@ const STACKS: Record<string, (props: StackProps) => React.ReactNode> = {
 const TILES: Record<string, () => React.ReactNode> = {
   "csi-rocket-controls": CsiStyleTile,
   liondinealerts: LiondineStyleTile,
+  wordmuse: WordmuseStyleTile,
 };
 
 /** The project's style tile, or nothing where there isn't one yet. */

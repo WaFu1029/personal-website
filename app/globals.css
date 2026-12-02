@@ -1665,3 +1665,159 @@ body {
   overflow: visible;
   background: transparent;
 }
+
+/* ── Wordmuse style tile ────────────────────────────────────────────────────
+   The specimen board beside the Wordmuse write-up, built from the Figma file
+   (node 2:30): the type in both themes, the editor's status dropdown on its
+   panel, the brand blue with its two accents, and the wordmark in both themes.
+
+   Same as the Liondine tile: --tu is one canvas px, and it is deliberately not
+   --u, because the app's own components are reused inside and bring their own
+   units with them. */
+.wordmuse-tile {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 889.673 / 632.237;
+}
+
+.wordmuse-tile-inner {
+  --tu: calc(100cqw / 889.673);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: calc(434.143 * var(--tu)) calc(434.143 * var(--tu));
+  grid-template-rows: calc(306.159 * var(--tu)) calc(306.16 * var(--tu));
+  column-gap: calc(21.33 * var(--tu));
+  row-gap: calc(19.92 * var(--tu));
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.wordmuse-tile-quadrant {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.wordmuse-tile-light {
+  background: #fcfcfb;
+  color: #000000;
+}
+
+.wordmuse-tile-dark {
+  background: #1a1a19;
+  color: #fcfcfb;
+}
+
+.wordmuse-tile-specimen {
+  position: absolute;
+  left: calc(19.46 * var(--tu));
+  font-family: var(--font-rubik), system-ui, sans-serif;
+  font-size: calc(20 * var(--tu));
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.wordmuse-tile-specimen-regular {
+  top: calc(11.29 * var(--tu));
+  font-weight: 400;
+}
+
+.wordmuse-tile-specimen-semibold {
+  top: calc(35.29 * var(--tu));
+  font-weight: 600;
+}
+
+/* Top-left corner only, as on the Liondine tile: two square-cornered rectangles
+   cover this one's right side and its lower left. */
+.wordmuse-tile-panel {
+  position: absolute;
+  left: calc(19.46 * var(--tu));
+  top: calc(75.36 * var(--tu));
+  display: grid;
+  width: calc(414.687 * var(--tu));
+  height: calc(230.801 * var(--tu));
+  place-items: center;
+  border-radius: calc(24 * var(--tu)) 0 0 0;
+}
+
+.wordmuse-tile-light .wordmuse-tile-panel {
+  background: #f2f0ee;
+}
+
+.wordmuse-tile-dark .wordmuse-tile-panel {
+  background: #1f1f1e;
+}
+
+/* The editor's status control, reused rather than redrawn, so it needs a
+   font-size of its own — .wms-ed-status is sized in em off the app's 16px base.
+   The surface under it is the app's own dropdown treatment, lifted off
+   .wms-ed-apply: same radius, same padding, same panel fill. */
+.wordmuse-tile-status {
+  display: inline-flex;
+  align-items: center;
+  border-radius: calc(0.375 * 28 * var(--tu));
+  padding: calc(0.5 * 28 * var(--tu)) calc(0.857 * 28 * var(--tu));
+  font-size: calc(28 * var(--tu));
+}
+
+.wordmuse-tile-light .wordmuse-tile-status {
+  background: #e7e3df;
+}
+
+.wordmuse-tile-dark .wordmuse-tile-status {
+  background: #2a2a28;
+}
+
+/* The brand blue, with the two accents flush to the bottom edge. */
+.wordmuse-tile-brand {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #2a5cba;
+}
+
+.wordmuse-tile-accent {
+  position: absolute;
+  bottom: 0;
+  height: calc(102.505 * var(--tu));
+}
+
+/* Two stacked halves, each carrying the wordmark. On the canvas they overlap by
+   about 6px and sit a few px out of the row; split evenly instead. */
+.wordmuse-tile-marks {
+  display: grid;
+  height: 100%;
+  grid-template-rows: 1fr 1fr;
+}
+
+.wordmuse-tile-mark {
+  position: relative;
+  overflow: hidden;
+}
+
+/* The wordmark as the app sets it — EB Garamond at the brand blue — rather than
+   the canvas's flattened vector of the same word. Sized to the canvas's
+   342.47 x 61.82 box, which is the glyph box, so the text is positioned off its
+   own baseline rather than a line box. */
+.wordmuse-tile-mark-text {
+  position: absolute;
+  left: calc(14.5 * var(--tu));
+  bottom: calc(26 * var(--tu));
+  font-family: var(--font-eb-garamond), Garamond, serif;
+  font-size: calc(87.2 * var(--tu));
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #375bb4;
+}
+
+/* The Wordmuse token block without its window frame, so the editor's controls
+   can be shown outside one. */
+.wms[data-bare="true"] {
+  container-type: normal;
+  aspect-ratio: auto;
+  overflow: visible;
+  background: transparent;
+}
