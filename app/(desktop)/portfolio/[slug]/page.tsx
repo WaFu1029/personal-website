@@ -46,8 +46,10 @@ export default async function ProjectPage({ params }: Params) {
           {project.name}
         </h1>
 
+        {/* No measure on this one: it is a single line that reads as one
+            breath, blurb // link, so it takes the width it needs. */}
         <p
-          className="mt-4 max-w-[52ch] text-xs font-normal leading-snug text-white/65 sm:text-xl"
+          className="mt-4 text-xs font-normal leading-snug text-white/65 sm:text-xl"
           style={{ letterSpacing: '-0.05em' }}
         >
           {project.blurb}
