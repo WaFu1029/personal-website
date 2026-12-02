@@ -89,6 +89,10 @@ export async function getContributions(
       },
       body: JSON.stringify({ query: QUERY, variables: { login } }),
       next: { revalidate: 86400 },
+      // Without a deadline a stalled connection stalls the render with it:
+      // fetch has no default timeout, so the page would wait on GitHub for as
+      // long as the socket stays open. Five seconds, then do without the grid.
+      signal: AbortSignal.timeout(5000),
     });
   } catch (err) {
     console.error("[github] contribution fetch failed", err);

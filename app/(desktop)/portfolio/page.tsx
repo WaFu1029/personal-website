@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 
 import SectionNav from "../../SectionNav";
@@ -47,7 +48,13 @@ export default function Portfolio() {
             </p>
           </div>
 
-          <GithubActivity />
+          {/* Behind a boundary so one slow answer from GitHub costs this
+              column and not the whole page: without it the page waits on the
+              API before a single byte goes out. Nothing is shown in its place
+              — the grid simply arrives when it arrives. */}
+          <Suspense fallback={null}>
+            <GithubActivity />
+          </Suspense>
         </div>
 
         {/* One column of media down the left, captions down the right — the
