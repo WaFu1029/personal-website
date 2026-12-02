@@ -2,6 +2,7 @@ import CsiRocketControlsReplica from "./CsiRocketControlsReplica";
 import { CsiRocketControlsStack } from "./CsiRocketControlsScreens";
 import CsiStyleTile from "./CsiStyleTile";
 import LiondineReplica, { LiondineStack } from "./LiondineReplica";
+import LiondineStyleTile from "./LiondineStyleTile";
 import ScreenZoom from "./ScreenZoom";
 import WordmuseReplica from "./WordmuseReplica";
 import { WordmuseStack } from "./WordmuseScreens";
@@ -28,6 +29,7 @@ const STACKS: Record<string, (props: StackProps) => React.ReactNode> = {
 // project's own design file, so they have nothing in common but the slot.
 const TILES: Record<string, () => React.ReactNode> = {
   "csi-rocket-controls": CsiStyleTile,
+  liondinealerts: LiondineStyleTile,
 };
 
 /** The project's style tile, or nothing where there isn't one yet. */

@@ -1528,3 +1528,144 @@ body {
 .screen-zoom-overlay :where(*) {
   cursor: pointer;
 }
+
+/* ── Liondine style tile ────────────────────────────────────────────────────
+   The specimen board beside the Liondine write-up, built from the Figma file
+   (node 1:74): the type in both themes, the "Get alerts" pill on its panel,
+   the accent ramp, and a picked dish card in each theme.
+
+   Laid out in the design's own pixels — --tu is one canvas px, so every number
+   below is the number on the canvas. It is deliberately NOT called --u: the
+   real dish card is reused further down and brings its own --u with it, so the
+   two units stay apart instead of one silently re-resolving the other. */
+.liondine-tile {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 889.673 / 632.237;
+}
+
+/* Absolute, because aspect-ratio yields to content. */
+.liondine-tile-inner {
+  --tu: calc(100cqw / 889.673);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: calc(434.143 * var(--tu)) calc(434.143 * var(--tu));
+  grid-template-rows: calc(306.159 * var(--tu)) calc(306.16 * var(--tu));
+  column-gap: calc(21.33 * var(--tu));
+  row-gap: calc(19.92 * var(--tu));
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+
+  /* The site sets everything lowercase; a specimen shows the case it was drawn
+     with. */
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.liondine-tile-quadrant {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.liondine-tile-light {
+  background: #ffffff;
+  color: #000000;
+}
+
+.liondine-tile-dark {
+  background: #171717;
+  color: #fdfdfd;
+}
+
+.liondine-tile-specimen {
+  position: absolute;
+  left: calc(19.46 * var(--tu));
+  font-size: calc(20 * var(--tu));
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.liondine-tile-specimen-regular {
+  top: calc(11.29 * var(--tu));
+  font-weight: 400;
+}
+
+.liondine-tile-specimen-bold {
+  top: calc(39.29 * var(--tu));
+  font-weight: 700;
+}
+
+/* Top-left corner only: on the canvas two square-cornered rectangles cover this
+   one's right side and its lower left, leaving just that corner rounded. */
+.liondine-tile-panel {
+  position: absolute;
+  left: calc(19.46 * var(--tu));
+  top: calc(75.36 * var(--tu));
+  display: grid;
+  width: calc(414.687 * var(--tu));
+  height: calc(230.801 * var(--tu));
+  place-items: center;
+  border-radius: calc(24 * var(--tu)) 0 0 0;
+}
+
+.liondine-tile-light .liondine-tile-panel {
+  background: #f5f5f5;
+}
+
+.liondine-tile-dark .liondine-tile-panel {
+  background: #262626;
+}
+
+.liondine-tile-pill {
+  display: grid;
+  width: calc(168.375 * var(--tu));
+  height: calc(64.709 * var(--tu));
+  place-items: center;
+  border-radius: 9999px;
+  background: #ff3500;
+  color: #fdfdfd;
+  font-size: calc(20 * var(--tu));
+  font-weight: 400;
+  line-height: normal;
+}
+
+/* Five bars, and unlike the CSI ramp these divide the row exactly. */
+.liondine-tile-swatches {
+  display: grid;
+  height: 100%;
+  grid-template-rows: repeat(5, 1fr);
+}
+
+.liondine-tile-cards {
+  display: grid;
+  height: 100%;
+  grid-template-rows: 1fr 1fr;
+}
+
+.liondine-tile-slot {
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+}
+
+/* The real dish card, reused rather than redrawn. It is sized in `em` off the
+   app's own 16px base, so it needs a font-size and a --u of its own; 11.75
+   canvas px leaves it breathing room in the slot the readouts had. */
+.liondine-tile-card {
+  width: calc(393.06 * var(--tu));
+  font-size: calc(11.75 * var(--tu));
+  --u: calc(11.75 * var(--tu));
+  color: var(--ld-foreground);
+  line-height: 1.5;
+}
+
+/* The Liondine token block without its screen frame, so a card can be shown
+   outside one. */
+.liondine[data-bare="true"] {
+  container-type: normal;
+  aspect-ratio: auto;
+  overflow: visible;
+  background: transparent;
+}
