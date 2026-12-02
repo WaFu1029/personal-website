@@ -10,8 +10,8 @@ import { useState } from "react";
  * by a line clamp: a clamp would need the whole thing to be one block, and the
  * paragraphs are the writing's own joints.
  *
- * "read more" is underlined, permanently, the way PapercutButton marks a link in
- * running text — no hover underline anywhere in this codebase.
+ * "read more" carries no underline, hover or otherwise: the index rows in this
+ * codebase go without any affordance too, and the word itself says enough.
  */
 export default function ScreenNoteBody({
   paragraphs,
@@ -35,7 +35,7 @@ export default function ScreenNoteBody({
           type="button"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
-          className="cursor-pointer self-start underline underline-offset-2"
+          className="cursor-pointer self-start"
         >
           {open ? "read less" : "read more"}
         </button>
