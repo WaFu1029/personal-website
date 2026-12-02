@@ -1,8 +1,9 @@
 import Link from "next/link";
 
 // The title is the toggle: the half you're on is solid white, the other is
-// dimmed until you hover it. The tagline underneath fades in step — both
-// sentences always show, so the shape of the section stays legible either way.
+// invisible until you hover it, and it snaps in rather than fading — no
+// transition on that one. Both halves still hold their space, so the line
+// doesn't reflow as you switch: the other side is hidden, not gone.
 const TABS = [
   {
     key: "reading",
@@ -39,7 +40,7 @@ export default function ReadingWritingHeading({ current }: { current: ToggleKey 
                 className={
                   selected
                     ? "text-white"
-                    : "text-white/35 transition-colors hover:text-white"
+                    : "text-transparent hover:text-white"
                 }
               >
                 {tab.label}
@@ -57,7 +58,7 @@ export default function ReadingWritingHeading({ current }: { current: ToggleKey 
           <span
             key={tab.key}
             className={`transition-colors ${
-              tab.key === current ? "text-white" : "text-white/35"
+              tab.key === current ? "text-white" : "text-transparent"
             }`}
           >
             {i > 0 && " "}

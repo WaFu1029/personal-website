@@ -69,7 +69,7 @@ export default async function GithubActivity() {
               <span
                 key={day.date}
                 title={`${day.count} on ${day.date}`}
-                className="aspect-square w-full rounded-[1px]"
+                className="aspect-square w-full"
                 style={{
                   background: FILL[day.level],
                   gridColumn: weekIndex + 1,

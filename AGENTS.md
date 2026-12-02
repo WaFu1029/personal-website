@@ -15,8 +15,10 @@ or nav needs to read as clickable.
 
 Where a link needs to signal state, use the treatments already in the codebase:
 
-- **Selected vs. unselected** — full white against `text-white/35`, with
-  `transition-colors` (see `app/ReadingWritingHeading.tsx`).
+- **Selected vs. unselected** — full white against `text-transparent`, so the
+  unselected half is invisible until hovered while still holding its space. It
+  snaps in on hover rather than fading, so no `transition-colors` on it (see
+  `app/ReadingWritingHeading.tsx`).
 - **Index rows** (reading list, writing list) — no hover treatment at all. The
   heading's size and weight carry it.
 
