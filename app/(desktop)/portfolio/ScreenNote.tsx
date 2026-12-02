@@ -3,15 +3,25 @@
  * rationale for the screen above it goes. Set in the site's own voice rather
  * than the replica's, so it reads as Warren talking about the work, not as
  * part of the app being shown.
+ *
+ * Three columns, with the writing in the first: the right two-thirds are left
+ * open for a style tile. The width comes from the column rather than a `ch`
+ * measure, so when the tile lands beside it the two stay locked to the same
+ * thirds instead of drifting apart as the page resizes.
  */
 export default function ScreenNote({ children }: { children: React.ReactNode }) {
   return (
-    <p
-      className="max-w-[44ch] py-20 text-xs font-normal leading-snug sm:max-w-[72ch] sm:py-72 sm:text-xl"
-      style={{ letterSpacing: "-0.07em" }}
-    >
-      {children}
-    </p>
+    // Not centred in the gap: the writing starts near the screen it is about
+    // and the open space falls below it. `items-start` so a taller style tile
+    // beside it later pulls neither column off that top line.
+    <div className="grid grid-cols-1 items-start gap-10 pt-10 pb-20 sm:grid-cols-3 sm:pt-24 sm:pb-72">
+      <p
+        className="text-xs font-normal leading-snug sm:text-xl"
+        style={{ letterSpacing: "-0.07em" }}
+      >
+        {children}
+      </p>
+    </div>
   );
 }
 
