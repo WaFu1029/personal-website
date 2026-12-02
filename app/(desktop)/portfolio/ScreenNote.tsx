@@ -20,7 +20,7 @@ export default function ScreenNote({
   return (
     // `items-start` so the writing and a taller tile share the same top line
     // rather than the shorter one centring against it.
-    <div className="grid grid-cols-1 items-start gap-10 py-12 sm:grid-cols-3 sm:py-32">
+    <div className="grid grid-cols-1 items-start gap-10 py-8 sm:grid-cols-3 sm:py-20">
       <p
         className="text-xs font-normal leading-snug sm:text-xl"
         style={{ letterSpacing: "-0.07em" }}

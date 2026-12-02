@@ -30,6 +30,10 @@ export default function ScreenZoom({ children }: { children: React.ReactNode }) 
     if (!host || !(target instanceof Element)) return null;
     let el: Element | null = target;
     while (el && el !== host) {
+      // Style tiles are built the same way as the replicas — a container-query
+      // root with a fixed ratio — so they match the test below without meaning
+      // to. They opt out rather than the test growing to know about them.
+      if (el.hasAttribute("data-no-zoom")) return null;
       const cs = getComputedStyle(el);
       if (cs.containerType !== "normal" && cs.aspectRatio !== "auto") return el;
       el = el.parentElement;

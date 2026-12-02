@@ -92,7 +92,9 @@ function Readout({
 
 export default function CsiStyleTile() {
   return (
-    <div className={styles.styleTile}>
+    // Not a screen, so it doesn't take over the display the way the replicas
+    // do on a click — see ScreenZoom.
+    <div className={styles.styleTile} data-no-zoom>
       <div className={styles.styleTileInner}>
         <div className={`${styles.tileQuadrant} ${styles.tileLight}`}>
           <Specimens />
