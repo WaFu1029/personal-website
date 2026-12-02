@@ -7,7 +7,7 @@
 export default function ScreenNote({ children }: { children: React.ReactNode }) {
   return (
     <p
-      className="max-w-[44ch] py-20 text-xs font-normal leading-snug sm:max-w-[72ch] sm:py-36 sm:text-xl"
+      className="max-w-[44ch] py-20 text-xs font-normal leading-snug sm:max-w-[72ch] sm:py-72 sm:text-xl"
       style={{ letterSpacing: "-0.07em" }}
     >
       {children}
