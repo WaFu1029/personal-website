@@ -62,7 +62,12 @@ const projects: Project[] = [
     url: "https://lionedinealerts.app",
     urlLabel: "liondinealerts.app",
     description: null,
-    rationale: null,
+    rationale: [
+      "this project emerged simply because i wanted to know when ferris, one of our dining halls here at columbia, was serving their sushi bowls. it ended up being a little more ambitious than that initial scope. this project runs a cron job that scrapes columbiadining and liondine each day at 7 am; since columbiadining posts its meals a few days in advance, liondine alerts can predict with reasonable accuracy when something will be served. users can track certain meals they like and the system will send them an email an hour in advance of its availability.",
+      "i think the biggest obstacle with this project was that it is intended for mobile use. this is just because things typically spread fastest through cell phones, not laptops. having to design around a much smaller space was difficult. not only this, but everything has to be bigger on a cell phone, too. spacing is constrained twice over. this influenced my decision to, for example, make the \u201cselected\u201d menu to originate from the bottom of the screen, as opposed to from the top. fitting the search bar, dining hall dropdown, dietary restrictions, and serving status all in a compact bar at the top required ingenuity.",
+      "this is also the first project where a significant amount of cs-major thinking (which i don\u2019t necessarily have a ton of yet, working on it) was required. the cron jobs were just one aspect of this project; i also had to figure out how to securely send emails when i didn\u2019t yet have a domain, and learned that caching items in a list actually makes things load faster (no way) when you navigate away and back.",
+      "most importantly, though, and as stated earlier, this project emerged out of personal necessity, which makes it the first of its kind. i\u2019m particularly proud of it for this reason, not only because it\u2019s mine, but because it\u2019s legitimately useful.",
+    ],
   },
   {
     slug: "wordmuse",
