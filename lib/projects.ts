@@ -85,7 +85,12 @@ const projects: Project[] = [
     url: "https://wordmuse.ai",
     urlLabel: "wordmuse.ai",
     description: null,
-    rationale: null,
+    rationale: [
+      "i flew to south korea the summer before my freshman year of college to work on this project. i would argue its the first significant project that i worked on. you can see this in the novice aspects of the design. regardless, i\u2019m proud of my work here for how it forced me to think about ux and accessibility.",
+      "of course, even this could have been improved, given that the ui is rather cluttered. but i remember having to think significantly about making things easy for the user. a recurring theme\u2014and challenge\u2014when making this application was the fact that writing college essays is a sequential process. you brainstorm, you draft, you receive feedback, you implement that feedback\u2014all of this, repeatedly, until you\u2019ve landed at a polished final product. we would have done well to hard-gate each stage of the writing process, if it were not for the fact that users could be joining halfway through the writing process. i had to design \u201csoft walls\u201d or \u201chard encouragements\u201d to incentivize users to walk through the process, if they had not.",
+      "another significant issue that came up was (user) memory management. this was perhaps the most interesting problem i had to tackle. wordmuse is first an interviewer, talking with the user and coaxing out any memories that might be meaningfully used for essays. as wordmuse talks with the user, it takes notes; these notes are not only meant to sit in our supabase, but to both be recalled by wordmuse in further conversations, and to remain accessible, in some way, to the user. there were many drafts memory representation systems that i went through before eventually landing on an obsidian-style node map. not only is this an effective and informative way of organizing memories, but also a visually impressive one that could even inspire users to work harder.",
+      "i\u2019m not entirely satisfied with this product, though. i mentioned this before, but the design is certainly lacking in some areas. the unnecessary borders, the distracting grid background on the landing page, the suspiciously vibe-coded serif font (even though i chose the font intentionally)\u2014there are many things i would change about this product if i could have another go. nevertheless, i\u2019m grateful and happy that i have grown enough to even say this in the first place.",
+    ],
   },
 ];
 
