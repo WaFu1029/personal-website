@@ -49,7 +49,7 @@ export default function Socials() {
 
   return (
     <div
-      className="flex gap-4 text-xs font-normal lowercase sm:text-xl"
+      className="social-row flex gap-4 text-xs font-normal lowercase sm:text-xl"
       style={{ letterSpacing: "-0.07em" }}
     >
       <a

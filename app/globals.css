@@ -61,6 +61,49 @@ body {
   }
 }
 
+/* ── The home column, fitted to the window ─────────────────────────────────
+   Desktop locks scrolling, so this column has to fit whatever height the
+   window happens to have. At the sizes it is drawn at it wants 710px, plus
+   the 80px of page padding — and anything shorter cut "diet coke" off the
+   bottom with no way to scroll to it. A Mac left with the Dock showing is
+   already under that.
+
+   `--vs` is one pixel of that 710px design: exactly 1px while the window has
+   room for all of it, and proportionally less when it doesn't, so the column
+   scales as a whole rather than losing its last line. Every number below is
+   the pixel value the layout was drawn at, so a window with the room renders
+   identically to before — this only ever takes away. The floor stops the type
+   shrinking to nothing; below it the window is shorter than a laptop screen.
+
+   Same unit idea as the `--u` in the project replicas, keyed to height
+   instead of width. */
+.home-col { --vs: 1px; }
+.home-mark { font-size: clamp(100px, 25vw, 150px); }
+.home-name { font-size: clamp(30px, 9vw, 50px); }
+
+@media (min-width: 768px) {
+  .home-col {
+    --vs: clamp(0.7px, calc((100vh - 80px) / 710), 1px);
+  }
+
+  .home-mark { font-size: min(25vw, calc(150 * var(--vs))); }
+  .home-namerow { margin-top: calc(4 * var(--vs)); }
+  .home-name { font-size: min(9vw, calc(50 * var(--vs))); }
+  /* Socials carries its own size, so it has to be named to come along. */
+  .home-namerow .social-row { font-size: calc(20 * var(--vs)); }
+
+  .home-stack {
+    margin-top: calc(40 * var(--vs));
+    gap: calc(32 * var(--vs));
+  }
+  .home-heading { font-size: calc(30 * var(--vs)); }
+  .home-lines {
+    margin-top: calc(12 * var(--vs));
+    gap: calc(4 * var(--vs));
+    font-size: calc(20 * var(--vs));
+  }
+}
+
 /* ── Liondine Alerts replica ───────────────────────────────────────────────
    A facsimile of the real app (palette and metrics lifted from
    ~/liondinev2/web/src), rendered as DOM so it stays sharp at any size.
