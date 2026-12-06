@@ -14,7 +14,7 @@ const entries: WritingEntry[] = [
     title: "apple seed",
     date: "2026-12-01",
     lines: [
-      "death barely escaped",
+      "dark barely escaped",
       "palms swallowing sharp blue glass",
       "i am born again",
     ],
