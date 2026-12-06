@@ -17,7 +17,7 @@ const sections = [
         "jjk",
         "aot",
         <PapercutButton key="lp" />,
-        "calvin harris",
+        "heaven pierce her",
         "hades I and II",
         "and dancing.",
       ],
