@@ -61,47 +61,44 @@ body {
   }
 }
 
-/* ── The home column, fitted to the window ─────────────────────────────────
+/* ── The about-me column, fitted to the window ─────────────────────────────
    Desktop locks scrolling, so this column has to fit whatever height the
-   window happens to have. At the sizes it is drawn at it wants 710px, plus
-   the 80px of page padding — and anything shorter cut "diet coke" off the
+   window happens to have. At the sizes it is drawn at it wants 530px, plus
+   the 104px of page padding above and below it — and anything shorter cuts the last line off the
    bottom with no way to scroll to it. A Mac left with the Dock showing is
    already under that.
 
-   `--vs` is one pixel of that 710px design: exactly 1px while the window has
+   `--vs` is one pixel of that 530px design: exactly 1px while the window has
    room for all of it, and proportionally less when it doesn't, so the column
    scales as a whole rather than losing its last line. Every number below is
    the pixel value the layout was drawn at, so a window with the room renders
-   identically to before — this only ever takes away. The floor stops the type
-   shrinking to nothing; below it the window is shorter than a laptop screen.
+   identically. The floor stops the type shrinking to nothing; below it the
+   window is shorter than a laptop screen.
 
    Same unit idea as the `--u` in the project replicas, keyed to height
-   instead of width. */
-.home-col { --vs: 1px; }
-.home-mark { font-size: clamp(100px, 25vw, 150px); }
-.home-name { font-size: clamp(30px, 9vw, 50px); }
+   instead of width. The landing page needs none of this: it scrolls. */
+.about-col { --vs: 1px; }
+.about-mark { font-size: clamp(36px, 9.5vw, 90px); }
 
 @media (min-width: 768px) {
-  .home-col {
-    --vs: clamp(0.7px, calc((100vh - 80px) / 710), 1px);
+  .about-col {
+    --vs: clamp(0.7px, calc((100vh - 104px) / 530), 1px);
   }
 
-  .home-mark { font-size: min(25vw, calc(150 * var(--vs))); }
-  .home-namerow { margin-top: calc(4 * var(--vs)); }
-  .home-name { font-size: min(9vw, calc(50 * var(--vs))); }
-  /* Socials carries its own size, so it has to be named to come along. */
-  .home-namerow .social-row { font-size: calc(20 * var(--vs)); }
-
-  .home-stack {
-    margin-top: calc(40 * var(--vs));
+  .about-mark { font-size: min(9.5vw, calc(90 * var(--vs))); }
+  .about-stack {
+    margin-top: calc(24 * var(--vs));
     gap: calc(32 * var(--vs));
   }
-  .home-heading { font-size: calc(30 * var(--vs)); }
-  .home-lines {
+  .about-heading { font-size: calc(30 * var(--vs)); }
+  .about-lines {
     margin-top: calc(12 * var(--vs));
     gap: calc(4 * var(--vs));
     font-size: calc(20 * var(--vs));
   }
+  /* The opening block has no heading above it, so it has no top margin to
+     scale either — the stack's own gap already sets it off the title. */
+  .about-stack > .about-lines { margin-top: 0; }
 }
 
 /* ── Liondine Alerts replica ───────────────────────────────────────────────

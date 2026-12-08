@@ -31,7 +31,7 @@ export default async function ProjectPage({ params }: Params) {
   return (
     <main className="allow-scroll relative min-h-screen flex-1 p-6 sm:p-10 flex flex-col">
       <Link
-        href="/portfolio"
+        href="/"
         className="absolute top-6 right-6 sm:top-10 sm:right-10 font-[family-name:var(--font-jakarta)] lowercase text-white text-xs sm:text-xl"
         style={{ letterSpacing: '-0.07em' }}
       >

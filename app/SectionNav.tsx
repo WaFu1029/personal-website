@@ -1,11 +1,12 @@
 import Link from "next/link";
 
-// The three top-level sections, in the order they sit on the home page. A
-// section page shows the other two — still in this order — and then "back".
+// The three top-level sections. The landing page is the portfolio itself, so
+// it is not one of them; a section page shows the other two — still in this
+// order — and then "back" to the landing page.
 const SECTIONS = [
   { key: "funny-stories", href: "/funny-stories", label: "funny stories" },
   { key: "reading", href: "/reading", label: "reading & writing" },
-  { key: "portfolio", href: "/portfolio", label: "portfolio" },
+  { key: "about-me", href: "/about-me", label: "about me" },
 ] as const;
 
 export type SectionKey = (typeof SECTIONS)[number]["key"];
