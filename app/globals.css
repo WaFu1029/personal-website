@@ -64,7 +64,7 @@ body {
 /* ── The about-me column, fitted to the window ─────────────────────────────
    Desktop locks scrolling, so this column has to fit whatever height the
    window happens to have. At the sizes it is drawn at it wants 530px, plus
-   the 104px of page padding above and below it — and anything shorter cuts the last line off the
+   the 80px of page padding above and below it — and anything shorter cuts the last line off the
    bottom with no way to scroll to it. A Mac left with the Dock showing is
    already under that.
 
@@ -82,7 +82,7 @@ body {
 
 @media (min-width: 768px) {
   .about-col {
-    --vs: clamp(0.7px, calc((100vh - 104px) / 530), 1px);
+    --vs: clamp(0.7px, calc((100vh - 80px) / 530), 1px);
   }
 
   .about-mark { font-size: min(9.5vw, calc(90 * var(--vs))); }

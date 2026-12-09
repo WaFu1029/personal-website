@@ -50,14 +50,12 @@ const likes = [
 
 export default function AboutMe() {
   return (
-    // Tighter on the left than the other pages and lower from the top: the
-    // text owns the left edge, and the drop gives the column air it would
-    // otherwise only have below it. The right keeps its 40px so nothing runs
-    // into the nav sitting up there.
+    // The same 40px frame every other page uses, so the title starts where
+    // theirs do rather than sitting lower and further left.
     //
     // No `allow-scroll`: this page is short enough to sit in the window, and
     // the column below is sized to stay that way however short the window is.
-    <main className="relative min-h-screen flex-1 p-6 sm:pt-16 sm:pr-10 sm:pb-10 sm:pl-6 flex flex-col items-stretch gap-8 md:flex-row md:justify-between">
+    <main className="relative min-h-screen flex-1 p-6 sm:p-10 flex flex-col items-stretch gap-8 md:flex-row md:justify-between">
       <SectionNav current="about-me" />
 
       <div className="about-col font-[family-name:var(--font-jakarta)] lowercase text-white md:shrink-0">
