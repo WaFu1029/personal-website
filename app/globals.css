@@ -1881,3 +1881,51 @@ body {
   overflow: visible;
   background: transparent;
 }
+
+/* ── cursor ────────────────────────────────────────────────────────────────
+   A plain white square everywhere, centred on the hotspot. Over anything
+   clickable it inverts: the page blue, with only its middle ninth (the centre
+   cell of a 3×3 split) left white. !important so the pointer rules above and Tailwind's cursor-pointer
+   don't swap in the browser's hand. */
+:root {
+  --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Crect width='12' height='12' fill='%23fff'/%3E%3C/svg%3E") 6 6, auto;
+  --cursor-click: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Crect width='12' height='12' fill='%230037ff'/%3E%3Crect x='4' y='4' width='4' height='4' fill='%23fff'/%3E%3C/svg%3E") 6 6, pointer;
+}
+
+*,
+*::before,
+*::after {
+  cursor: var(--cursor) !important;
+}
+
+/* Everything that's clickable, and everything inside it. Later and more
+   specific than the rule above, so it wins between the two !importants. */
+:is(
+  a[href],
+  button:not(:disabled),
+  [role="button"],
+  summary,
+  label[for],
+  select,
+  .cursor-pointer,
+  .screen-zoom-host .wordmuse,
+  .screen-zoom-host .wms,
+  .screen-zoom-host .liondine,
+  .screen-zoom-host [class*="root"],
+  .screen-zoom-overlay
+),
+:is(
+  a[href],
+  button:not(:disabled),
+  [role="button"],
+  summary,
+  label[for],
+  .cursor-pointer,
+  .screen-zoom-host .wordmuse,
+  .screen-zoom-host .wms,
+  .screen-zoom-host .liondine,
+  .screen-zoom-host [class*="root"],
+  .screen-zoom-overlay
+) * {
+  cursor: var(--cursor-click) !important;
+}
