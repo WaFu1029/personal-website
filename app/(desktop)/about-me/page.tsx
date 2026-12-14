@@ -64,7 +64,7 @@ export default function AboutMe() {
         </h1>
 
         <div
-          className="about-stack mt-6 flex flex-col gap-8"
+          className="about-stack mt-16 flex flex-col gap-8"
           style={{ letterSpacing: '-0.1em' }}
         >
           <div className="about-lines flex flex-col gap-1 text-xs font-normal sm:text-xl" style={{ letterSpacing: '-0.07em' }}>

@@ -63,12 +63,12 @@ body {
 
 /* ── The about-me column, fitted to the window ─────────────────────────────
    Desktop locks scrolling, so this column has to fit whatever height the
-   window happens to have. At the sizes it is drawn at it wants 530px, plus
+   window happens to have. At the sizes it is drawn at it wants 570px, plus
    the 80px of page padding above and below it — and anything shorter cuts the last line off the
    bottom with no way to scroll to it. A Mac left with the Dock showing is
    already under that.
 
-   `--vs` is one pixel of that 530px design: exactly 1px while the window has
+   `--vs` is one pixel of that 570px design: exactly 1px while the window has
    room for all of it, and proportionally less when it doesn't, so the column
    scales as a whole rather than losing its last line. Every number below is
    the pixel value the layout was drawn at, so a window with the room renders
@@ -82,12 +82,12 @@ body {
 
 @media (min-width: 768px) {
   .about-col {
-    --vs: clamp(0.7px, calc((100vh - 80px) / 530), 1px);
+    --vs: clamp(0.7px, calc((100vh - 80px) / 570), 1px);
   }
 
   .about-mark { font-size: min(9.5vw, calc(90 * var(--vs))); }
   .about-stack {
-    margin-top: calc(24 * var(--vs));
+    margin-top: calc(64 * var(--vs));
     gap: calc(32 * var(--vs));
   }
   .about-heading { font-size: calc(30 * var(--vs)); }
