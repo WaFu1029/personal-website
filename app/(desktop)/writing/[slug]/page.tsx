@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import InlineText from "../../../InlineText";
 import { formatMonth } from "@/lib/date";
-import { getWriting, getWritingEntry } from "@/lib/writing";
+import { getWriting, getWritingEntry, plainTitle } from "@/lib/writing";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -17,8 +18,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!entry) return {};
 
   return {
-    title: `${entry.title} — Warren Fu`,
-    description: `${entry.title}, written by Warren Fu`,
+    title: `${plainTitle(entry)} — Warren Fu`,
+    description: `${plainTitle(entry)}, written by Warren Fu`,
   };
 }
 
@@ -39,10 +40,10 @@ export default async function WritingEntryPage({ params }: Params) {
 
       <div className="font-[family-name:var(--font-jakarta)] text-white">
         <h1
-          className="max-w-[26ch] font-bold leading-none lowercase"
+          className="mr-12 max-w-[26ch] font-bold leading-none lowercase sm:mr-20"
           style={{ fontSize: 'clamp(28px, 7vw, 64px)', letterSpacing: '-0.04em' }}
         >
-          {entry.title}
+          <InlineText text={entry.title} />
         </h1>
 
         <p
@@ -52,16 +53,29 @@ export default async function WritingEntryPage({ params }: Params) {
           {formatMonth(entry.date)}
         </p>
 
-        {/* One line per line, as written — and normal-case so his own
-            capitalisation survives. */}
-        <div
-          className="mt-10 flex max-w-[46ch] flex-col gap-1 text-xs font-normal leading-snug sm:mt-14 sm:gap-2 sm:text-xl"
-          style={{ letterSpacing: '-0.07em' }}
-        >
-          {entry.lines.map((line, i) => (
-            <p key={i}>{line}</p>
-          ))}
-        </div>
+        {entry.paragraphs ? (
+          <div
+            className="mt-10 flex max-w-[60ch] flex-col gap-4 text-xs font-normal leading-relaxed sm:mt-14 sm:gap-6 sm:text-lg"
+            style={{ letterSpacing: '-0.03em' }}
+          >
+            {entry.paragraphs.map((paragraph, i) => (
+              <p key={i}>
+                <InlineText text={paragraph} />
+              </p>
+            ))}
+          </div>
+        ) : (
+          /* One line per line, as written — and normal-case so his own
+              capitalisation survives. */
+          <div
+            className="mt-10 flex max-w-[46ch] flex-col gap-1 text-xs font-normal leading-snug sm:mt-14 sm:gap-2 sm:text-xl"
+            style={{ letterSpacing: '-0.07em' }}
+          >
+            {entry.lines.map((line, i) => (
+              <p key={i}>{line}</p>
+            ))}
+          </div>
+        )}
       </div>
     </main>
   );

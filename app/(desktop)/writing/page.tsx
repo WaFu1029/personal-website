@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import InlineText from "../../InlineText";
 import ReadingWritingHeading from "../../ReadingWritingHeading";
 import SectionNav from "../../SectionNav";
 import { formatMonth } from "@/lib/date";
@@ -29,7 +30,7 @@ export default function Writing() {
                   className="font-semibold leading-tight sm:text-3xl"
                   style={{ fontSize: 'clamp(18px, 5vw, 30px)', letterSpacing: '-0.05em' }}
                 >
-                  {entry.title}
+                  <InlineText text={entry.title} />
                 </h2>
                 <p
                   className="mt-1 text-[11px] font-normal text-white/65 sm:text-base"
