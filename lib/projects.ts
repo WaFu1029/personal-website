@@ -1,6 +1,10 @@
+export type ProjectCategory = "work" | "fun";
+
 export type Project = {
   slug: string;
   name: string;
+  /** Which selection it falls under on the landing page. */
+  category: ProjectCategory;
   /** Describes the media for anyone who can't see it. */
   alt: string;
   /** One line under the name on the grid. */
@@ -16,12 +20,65 @@ export type Project = {
    *  apart from `description`, which is the page's meta description and wants
    *  one line rather than several paragraphs. Null until written. */
   rationale: string[] | null;
+  /** A temporary entry: a tile on the landing page, blank until it has media,
+   *  no detail page, and only on the dev server (see getProjects). Drop the
+   *  flag once the project is written up, and it goes live. */
+  placeholder?: true;
 };
 
+/** A stand-in for a project that is still to be written up. */
+function placeholder(
+  slug: string,
+  name: string,
+  category: ProjectCategory,
+  alt = "",
+): Project {
+  return {
+    slug,
+    name,
+    category,
+    alt,
+    blurb: "coming soon",
+    url: null,
+    urlLabel: null,
+    description: null,
+    rationale: null,
+    placeholder: true,
+  };
+}
+
+// Newest first. The order here is the order on the page.
 const projects: Project[] = [
+  placeholder(
+    "mudbard",
+    "m\u00fcdbard",
+    "fun",
+    "M\u00fcdbard: a moodboard on a dark dotted canvas. Images sit in named " +
+      "groups \u2014 Logos, Glass and structure, Motion and gradient, Product, " +
+      "Palette, Orange \u2014 with looser clusters of blue logos, posters and " +
+      "web pages between them, each tagged above its corner, and a toolbar " +
+      "along the bottom.",
+  ),
+  placeholder(
+    "mantis-redesign",
+    "mantis redesign",
+    "fun",
+    "The Mantis home page, redesigned: \u201cPredictive models of human " +
+      "beings\u201d in a white serif on blue, above a field of pink dots where " +
+      "two yellow dot-matrix figures, a mantis and a person, walk.",
+  ),
+  placeholder(
+    "webby-catalogue",
+    "webby catalogue",
+    "fun",
+    "Webby Catalogue: a list of 114 websites with a sidebar of tags. The " +
+      "entry for Alchemy is open, showing the site's home page beside a " +
+      "description, its six main colours and its two typefaces.",
+  ),
   {
     slug: "csi-rocket-controls",
     name: "csi rocket controls",
+    category: "work",
     alt:
       "Six screens of the CSI Rockets launch control center, connected to a " +
       "firing station in simulation mode. Control: five manual relays sit " +
@@ -55,6 +112,7 @@ const projects: Project[] = [
   {
     slug: "liondinealerts",
     name: "liondine alerts",
+    category: "fun",
     alt:
       "Liondine Alerts: a dish search over Columbia dining halls, with Halal, " +
       "Vegan, Vegetarian and Gluten Free filters above a list of upcoming dishes.",
@@ -72,6 +130,7 @@ const projects: Project[] = [
   {
     slug: "wordmuse",
     name: "wordmuse",
+    category: "work",
     alt:
       "Wordmuse: a college-essay workspace, on Columbia University's page. The " +
       "sidebar tracks five application phases, the first three done; the page " +
@@ -94,8 +153,11 @@ const projects: Project[] = [
   },
 ];
 
+/** The projects to list. Temporary entries only show on the dev server, so they
+ *  can be worked on in place without going live before they're written up. */
 export function getProjects(): Project[] {
-  return projects;
+  if (process.env.NODE_ENV === "development") return projects;
+  return projects.filter((project) => !project.placeholder);
 }
 
 export function getProject(slug: string): Project | undefined {

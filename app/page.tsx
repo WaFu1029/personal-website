@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import GithubActivity from "./(desktop)/portfolio/GithubActivity";
 import { ProjectMedia } from "./(desktop)/portfolio/media";
+import ProjectFilter from "./ProjectFilter";
 import SectionNav from "./SectionNav";
 import Socials from "./Socials";
 import { getProjects } from "@/lib/projects";
@@ -83,54 +84,64 @@ export default function Home() {
           </Suspense>
         </div>
 
-        {/* One column of media down the left, captions down the right — the
-            media edge lines up all the way down. Not a half-and-half split:
-            the media takes about 65% so the replicas read at a usable size,
-            and the caption only needs its 48ch measure. On a phone they just
-            stack, media first. */}
-        <div className="mt-24 flex w-full flex-col gap-12 sm:mt-32 sm:gap-20">
-          {getProjects().map((project) => (
-            <div
-              key={project.slug}
-              className="grid w-full grid-cols-1 items-center gap-4 sm:grid-cols-[1.85fr_1fr] sm:gap-10"
-            >
-              <Link href={`/portfolio/${project.slug}`} className="block">
-                <ProjectMedia slug={project.slug} alt={project.alt} />
-              </Link>
-              <div>
-                {/* Name, blurb and link all sit at the page intro's size. */}
-                <p
-                  className="max-w-[34ch] text-xs font-normal leading-snug sm:max-w-[48ch] sm:text-xl"
-                  style={{ letterSpacing: '-0.07em' }}
-                >
-                  {project.name}
-                </p>
-                {/* A full blank line between the name and the rest, sized off
-                    the text's own line-height so it scales with it. */}
-                <p
-                  className="max-w-[34ch] text-xs font-normal leading-snug sm:max-w-[48ch] sm:text-xl"
-                  style={{ letterSpacing: '-0.07em', marginTop: '2.375em' }}
-                >
-                  {project.blurb}
-                </p>
-                {(project.url || project.urlLabel) && (
+        {/* The selection bar, then a row per project. Not a half-and-half
+            split: the media takes about 65% so the replicas read at a usable
+            size, and the caption only needs its 48ch measure. On a phone they
+            just stack, media first. */}
+        <ProjectFilter
+          rows={getProjects().map((project) => ({
+            slug: project.slug,
+            category: project.category,
+            row: (
+              <div
+                className="grid w-full grid-cols-1 items-center gap-4 sm:grid-cols-[1.85fr_1fr] sm:gap-10"
+              >
+                {project.placeholder ? (
+                  // Same frame as the replicas, so the row holds its shape
+                  // even with nothing in it. No link: there's no page yet.
+                  <div className="aspect-[1.6] w-full bg-white/10">
+                    <ProjectMedia slug={project.slug} alt={project.alt} />
+                  </div>
+                ) : (
+                  <Link href={`/portfolio/${project.slug}`} className="block">
+                    <ProjectMedia slug={project.slug} alt={project.alt} />
+                  </Link>
+                )}
+                <div>
+                  {/* Name, blurb and link all sit at the page intro's size. */}
                   <p
-                    className="mt-1 text-xs font-normal leading-snug sm:text-xl"
+                    className="max-w-[34ch] text-xs font-normal leading-snug sm:max-w-[48ch] sm:text-xl"
                     style={{ letterSpacing: '-0.07em' }}
                   >
-                    {project.url ? (
-                      <a href={project.url} target="_blank" rel="noreferrer">
-                        {project.urlLabel ?? project.url}
-                      </a>
-                    ) : (
-                      project.urlLabel
-                    )}
+                    {project.name}
                   </p>
-                )}
+                  {/* A full blank line between the name and the rest, sized off
+                      the text's own line-height so it scales with it. */}
+                  <p
+                    className="max-w-[34ch] text-xs font-normal leading-snug sm:max-w-[48ch] sm:text-xl"
+                    style={{ letterSpacing: '-0.07em', marginTop: '2.375em' }}
+                  >
+                    {project.blurb}
+                  </p>
+                  {(project.url || project.urlLabel) && (
+                    <p
+                      className="mt-1 text-xs font-normal leading-snug sm:text-xl"
+                      style={{ letterSpacing: '-0.07em' }}
+                    >
+                      {project.url ? (
+                        <a href={project.url} target="_blank" rel="noreferrer">
+                          {project.urlLabel ?? project.url}
+                        </a>
+                      ) : (
+                        project.urlLabel
+                      )}
+                    </p>
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ),
+          }))}
+        />
       </div>
     </main>
   );

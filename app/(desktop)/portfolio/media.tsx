@@ -1,3 +1,9 @@
+import Image, { type StaticImageData } from "next/image";
+
+import mantisHome from "@/public/projects/mantis-redesign/home.webp";
+import mudbardBoard from "@/public/projects/mudbard/board.webp";
+import webbyAlchemy from "@/public/projects/webby-catalogue/alchemy-open.webp";
+
 import CsiRocketControlsReplica from "./CsiRocketControlsReplica";
 import { CsiRocketControlsStack } from "./CsiRocketControlsScreens";
 import CsiStyleTile from "./CsiStyleTile";
@@ -8,12 +14,34 @@ import WordmuseReplica from "./WordmuseReplica";
 import { WordmuseStack } from "./WordmuseScreens";
 import WordmuseStyleTile from "./WordmuseStyleTile";
 
+// A plain screenshot, for the temporary entries that have no replica yet. It
+// fills the replicas' 1.6 frame, losing a little off the sides of a wider
+// window. Where the sides matter, pass the window's own background colour and
+// the whole of it is shown on that instead.
+function Capture({ src, background }: { src: StaticImageData; background?: string }) {
+  return (
+    <div className="relative aspect-[1.6] w-full" style={{ background }}>
+      <Image
+        src={src}
+        alt=""
+        fill
+        quality={95}
+        sizes="(min-width: 640px) 65vw, 100vw"
+        className={background ? "object-contain" : "object-cover"}
+      />
+    </div>
+  );
+}
+
 // Each project's media, keyed by slug. These are replicas built from the real
 // codebases rather than screenshots — DOM scales without going soft.
 const MEDIA: Record<string, () => React.ReactNode> = {
   liondinealerts: LiondineReplica,
   wordmuse: WordmuseReplica,
   "csi-rocket-controls": CsiRocketControlsReplica,
+  mudbard: () => <Capture src={mudbardBoard} background="#151515" />,
+  "webby-catalogue": () => <Capture src={webbyAlchemy} />,
+  "mantis-redesign": () => <Capture src={mantisHome} />,
 };
 
 // Some projects have several screens worth showing. The detail page fans them
