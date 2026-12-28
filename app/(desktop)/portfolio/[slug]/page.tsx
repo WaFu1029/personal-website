@@ -9,13 +9,15 @@ import { getProject, getProjects } from "@/lib/projects";
 type Params = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return getProjects().map((project) => ({ slug: project.slug }));
+  return getProjects()
+    .filter((project) => !project.placeholder)
+    .map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
-  if (!project) return {};
+  if (!project || project.placeholder) return {};
 
   return {
     title: `${project.name} — Warren Fu`,
@@ -26,7 +28,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function ProjectPage({ params }: Params) {
   const { slug } = await params;
   const project = getProject(slug);
-  if (!project) notFound();
+  if (!project || project.placeholder) notFound();
 
   return (
     <main className="allow-scroll relative min-h-screen flex-1 p-6 sm:p-10 flex flex-col">

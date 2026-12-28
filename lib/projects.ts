@@ -20,7 +20,30 @@ export type Project = {
    *  apart from `description`, which is the page's meta description and wants
    *  one line rather than several paragraphs. Null until written. */
   rationale: string[] | null;
+  /** A temporary entry: a blank tile on the landing page and no detail page.
+   *  Drop the flag once the project has its media. */
+  placeholder?: true;
 };
+
+/** A stand-in for a project that is still to be written up. */
+function placeholder(
+  slug: string,
+  name: string,
+  category: ProjectCategory,
+): Project {
+  return {
+    slug,
+    name,
+    category,
+    alt: "",
+    blurb: "coming soon",
+    url: null,
+    urlLabel: null,
+    description: null,
+    rationale: null,
+    placeholder: true,
+  };
+}
 
 const projects: Project[] = [
   {
@@ -99,6 +122,9 @@ const projects: Project[] = [
       "i\u2019m not entirely satisfied with this product, though. i mentioned this before, but the design is certainly lacking in some areas. the unnecessary borders, the distracting grid background on the landing page, the suspiciously vibe-coded serif font (even though i chose the font intentionally)\u2014there are many things i would change about this product if i could have another go. nevertheless, i\u2019m grateful and happy that i have grown enough to even say this in the first place.",
     ],
   },
+  placeholder("webby-catalogue", "webby catalogue", "fun"),
+  placeholder("mudbard", "mudbard", "fun"),
+  placeholder("mantis-redesign", "mantis redesign", "fun"),
 ];
 
 export function getProjects(): Project[] {

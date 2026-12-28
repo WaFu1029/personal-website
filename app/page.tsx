@@ -96,9 +96,14 @@ export default function Home() {
               <div
                 className="grid w-full grid-cols-1 items-center gap-4 sm:grid-cols-[1.85fr_1fr] sm:gap-10"
               >
-                <Link href={`/portfolio/${project.slug}`} className="block">
-                  <ProjectMedia slug={project.slug} alt={project.alt} />
-                </Link>
+                {project.placeholder ? (
+                  // Same frame as the replicas, so the row holds its shape.
+                  <div className="aspect-[1.6] w-full bg-white/10" />
+                ) : (
+                  <Link href={`/portfolio/${project.slug}`} className="block">
+                    <ProjectMedia slug={project.slug} alt={project.alt} />
+                  </Link>
+                )}
                 <div>
                   {/* Name, blurb and link all sit at the page intro's size. */}
                   <p
