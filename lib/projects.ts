@@ -46,8 +46,7 @@ function placeholder(
   };
 }
 
-// Newest first, by the day each was last worked on. Where that ties, the one
-// started later comes first.
+// Newest first. The order here is the order on the page.
 const projects: Project[] = [
   placeholder(
     "mudbard",
@@ -60,20 +59,20 @@ const projects: Project[] = [
       "along the bottom.",
   ),
   placeholder(
-    "webby-catalogue",
-    "webby catalogue",
-    "fun",
-    "Webby Catalogue: a list of 114 websites with a sidebar of tags. The " +
-      "entry for Alchemy is open, showing the site's home page beside a " +
-      "description, its six main colours and its two typefaces.",
-  ),
-  placeholder(
     "mantis-redesign",
     "mantis redesign",
     "fun",
     "The Mantis home page, redesigned: \u201cPredictive models of human " +
       "beings\u201d in a white serif on blue, above a field of pink dots where " +
       "two yellow dot-matrix figures, a mantis and a person, walk.",
+  ),
+  placeholder(
+    "webby-catalogue",
+    "webby catalogue",
+    "fun",
+    "Webby Catalogue: a list of 114 websites with a sidebar of tags. The " +
+      "entry for Alchemy is open, showing the site's home page beside a " +
+      "description, its six main colours and its two typefaces.",
   ),
   {
     slug: "csi-rocket-controls",
