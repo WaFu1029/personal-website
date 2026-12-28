@@ -38,9 +38,8 @@ export default function ProjectFilter({
           const selected = filter === current;
 
           return (
-            // Same treatment as the reading & writing title: the unselected
-            // ones hold their space and snap in on hover. A touch screen has
-            // no hover to find them with, so there they sit dimmed instead.
+            // Unlike the reading & writing title, the unselected ones stay
+            // visible, dimmed: a visitor has to see there is a choice here.
             <button
               key={filter}
               type="button"
@@ -49,7 +48,7 @@ export default function ProjectFilter({
               className={`lowercase ${
                 selected
                   ? "text-white"
-                  : "text-transparent hover:text-white focus-visible:text-white [@media(hover:none)]:text-white/65"
+                  : "text-white/65 hover:text-white focus-visible:text-white"
               }`}
               style={{ letterSpacing: 'inherit', wordSpacing: 'inherit' }}
             >
