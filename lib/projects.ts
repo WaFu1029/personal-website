@@ -21,7 +21,8 @@ export type Project = {
    *  one line rather than several paragraphs. Null until written. */
   rationale: string[] | null;
   /** A temporary entry: a tile on the landing page, blank until it has media,
-   *  and no detail page. Drop the flag once the project is written up. */
+   *  no detail page, and only on the dev server (see getProjects). Drop the
+   *  flag once the project is written up, and it goes live. */
   placeholder?: true;
 };
 
@@ -152,8 +153,11 @@ const projects: Project[] = [
   },
 ];
 
+/** The projects to list. Temporary entries only show on the dev server, so they
+ *  can be worked on in place without going live before they're written up. */
 export function getProjects(): Project[] {
-  return projects;
+  if (process.env.NODE_ENV === "development") return projects;
+  return projects.filter((project) => !project.placeholder);
 }
 
 export function getProject(slug: string): Project | undefined {
