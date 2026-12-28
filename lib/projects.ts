@@ -47,6 +47,32 @@ function placeholder(
 }
 
 const projects: Project[] = [
+  placeholder(
+    "webby-catalogue",
+    "webby catalogue",
+    "fun",
+    "Webby Catalogue: a list of 114 websites with a sidebar of tags. The " +
+      "entry for Alchemy is open, showing the site's home page beside a " +
+      "description, its six main colours and its two typefaces.",
+  ),
+  placeholder(
+    "mudbard",
+    "m\u00fcdbard",
+    "fun",
+    "M\u00fcdbard: a moodboard on a dark dotted canvas. Images sit in named " +
+      "groups \u2014 Logos, Glass and structure, Motion and gradient, Product, " +
+      "Palette, Orange \u2014 with looser clusters of blue logos, posters and " +
+      "web pages between them, each tagged above its corner, and a toolbar " +
+      "along the bottom.",
+  ),
+  placeholder(
+    "mantis-redesign",
+    "mantis redesign",
+    "fun",
+    "The Mantis home page, redesigned: \u201cPredictive models of human " +
+      "beings\u201d in a white serif on blue, above a field of pink dots where " +
+      "two yellow dot-matrix figures, a mantis and a person, walk.",
+  ),
   {
     slug: "csi-rocket-controls",
     name: "csi rocket controls",
@@ -123,32 +149,6 @@ const projects: Project[] = [
       "i\u2019m not entirely satisfied with this product, though. i mentioned this before, but the design is certainly lacking in some areas. the unnecessary borders, the distracting grid background on the landing page, the suspiciously vibe-coded serif font (even though i chose the font intentionally)\u2014there are many things i would change about this product if i could have another go. nevertheless, i\u2019m grateful and happy that i have grown enough to even say this in the first place.",
     ],
   },
-  placeholder(
-    "webby-catalogue",
-    "webby catalogue",
-    "fun",
-    "Webby Catalogue: a list of 114 websites with a sidebar of tags. The " +
-      "entry for Alchemy is open, showing the site's home page beside a " +
-      "description, its six main colours and its two typefaces.",
-  ),
-  placeholder(
-    "mudbard",
-    "m\u00fcdbard",
-    "fun",
-    "M\u00fcdbard: a moodboard on a dark dotted canvas. Images sit in named " +
-      "groups \u2014 Logos, Glass and structure, Motion and gradient, Product, " +
-      "Palette, Orange \u2014 with looser clusters of blue logos, posters and " +
-      "web pages between them, each tagged above its corner, and a toolbar " +
-      "along the bottom.",
-  ),
-  placeholder(
-    "mantis-redesign",
-    "mantis redesign",
-    "fun",
-    "The Mantis home page, redesigned: \u201cPredictive models of human " +
-      "beings\u201d in a white serif on blue, above a field of pink dots where " +
-      "two yellow dot-matrix figures, a mantis and a person, walk.",
-  ),
 ];
 
 export function getProjects(): Project[] {
