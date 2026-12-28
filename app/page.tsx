@@ -97,8 +97,11 @@ export default function Home() {
                 className="grid w-full grid-cols-1 items-center gap-4 sm:grid-cols-[1.85fr_1fr] sm:gap-10"
               >
                 {project.placeholder ? (
-                  // Same frame as the replicas, so the row holds its shape.
-                  <div className="aspect-[1.6] w-full bg-white/10" />
+                  // Same frame as the replicas, so the row holds its shape
+                  // even with nothing in it. No link: there's no page yet.
+                  <div className="aspect-[1.6] w-full bg-white/10">
+                    <ProjectMedia slug={project.slug} alt={project.alt} />
+                  </div>
                 ) : (
                   <Link href={`/portfolio/${project.slug}`} className="block">
                     <ProjectMedia slug={project.slug} alt={project.alt} />
