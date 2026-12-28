@@ -34,28 +34,21 @@ export default function ProjectFilter({
         className="flex gap-x-4 text-xs font-normal leading-snug sm:gap-x-6 sm:text-xl"
         style={{ letterSpacing: '-0.07em' }}
       >
-        {FILTERS.map((filter) => {
-          const selected = filter === current;
-
-          return (
-            // Unlike the reading & writing title, the unselected ones stay
-            // visible, dimmed: a visitor has to see there is a choice here.
-            <button
-              key={filter}
-              type="button"
-              aria-pressed={selected}
-              onClick={() => setCurrent(filter)}
-              className={`lowercase ${
-                selected
-                  ? "text-white"
-                  : "text-white/65 hover:text-white focus-visible:text-white"
-              }`}
-              style={{ letterSpacing: 'inherit', wordSpacing: 'inherit' }}
-            >
-              {filter}
-            </button>
-          );
-        })}
+        {/* Every option is plain white, like the section links at the top of the
+            page. Which one is on shows in the rows below, and in aria-pressed
+            for anyone who can't see them. */}
+        {FILTERS.map((filter) => (
+          <button
+            key={filter}
+            type="button"
+            aria-pressed={filter === current}
+            onClick={() => setCurrent(filter)}
+            className="lowercase text-white"
+            style={{ letterSpacing: 'inherit', wordSpacing: 'inherit' }}
+          >
+            {filter}
+          </button>
+        ))}
       </div>
 
       {/* One column of media down the left, captions down the right — the
