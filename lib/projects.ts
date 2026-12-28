@@ -1,6 +1,10 @@
+export type ProjectCategory = "work" | "fun";
+
 export type Project = {
   slug: string;
   name: string;
+  /** Which selection it falls under on the landing page. */
+  category: ProjectCategory;
   /** Describes the media for anyone who can't see it. */
   alt: string;
   /** One line under the name on the grid. */
@@ -22,6 +26,7 @@ const projects: Project[] = [
   {
     slug: "csi-rocket-controls",
     name: "csi rocket controls",
+    category: "work",
     alt:
       "Six screens of the CSI Rockets launch control center, connected to a " +
       "firing station in simulation mode. Control: five manual relays sit " +
@@ -55,6 +60,7 @@ const projects: Project[] = [
   {
     slug: "liondinealerts",
     name: "liondine alerts",
+    category: "fun",
     alt:
       "Liondine Alerts: a dish search over Columbia dining halls, with Halal, " +
       "Vegan, Vegetarian and Gluten Free filters above a list of upcoming dishes.",
@@ -72,6 +78,7 @@ const projects: Project[] = [
   {
     slug: "wordmuse",
     name: "wordmuse",
+    category: "work",
     alt:
       "Wordmuse: a college-essay workspace, on Columbia University's page. The " +
       "sidebar tracks five application phases, the first three done; the page " +
